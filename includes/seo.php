@@ -114,7 +114,27 @@ function buildPageSeo(
     $imageFile = $media[$pageKey][0] ?? 'family-care';
     $ogImage = $site['url'] . 'assets/images/' . $imageFile . '.webp';
     $ogType = $slot === 'articles' ? 'article' : 'website';
-    $robots = $pageKey === 'missing' ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1';
+
+    $isProvisionalCentre = str_ends_with($pageKey, '-centre')
+        && isset($site['centres'][substr($pageKey, 0, -7)])
+        && !$site['centres'][substr($pageKey, 0, -7)]['open'];
+
+    if ($pageKey === 'missing') {
+        $robots = 'noindex, nofollow';
+    } elseif ($isProvisionalCentre) {
+        $robots = 'noindex, follow';
+    } else {
+        $robots = 'index, follow, max-image-preview:large, max-snippet:-1';
+    }
+
+    $hreflang = [];
+    if (in_array($pageKey, ['unexplained-infertility', 'unexplained-infertility-hindi'], true)) {
+        $hreflang = [
+            'en-IN' => $site['url'] . 'unexplained-infertility.php',
+            'hi-IN' => $site['url'] . 'unexplained-infertility-hindi.php',
+            'x-default' => $site['url'] . 'unexplained-infertility.php',
+        ];
+    }
 
     return [
         'title' => $seoTitle,
@@ -124,6 +144,7 @@ function buildPageSeo(
         'og_type' => $ogType,
         'robots' => $robots,
         'locale' => $pageLanguage === 'hi-IN' ? 'hi_IN' : 'en_IN',
+        'hreflang' => $hreflang,
     ];
 }
 
@@ -228,6 +249,7 @@ function buildJsonLdSchemas(
             '@type' => 'Physician',
             'name' => $site['doctor']['name'],
             'jobTitle' => $site['doctor']['role'],
+            'description' => $site['doctor']['qualifications'] . '. ' . $site['doctor']['experience'] . '.',
             'image' => $site['url'] . $site['doctor']['photo'],
             'url' => $seo['canonical'],
             'sameAs' => [$site['doctor']['profile']],
@@ -257,7 +279,9 @@ function buildJsonLdSchemas(
             'image' => $seo['og_image'],
             'url' => $seo['canonical'],
             'inLanguage' => $pageLanguage,
-            'author' => ['@type' => 'Person', 'name' => $site['doctor']['name']],
+            'datePublished' => '2026-12-12',
+            'dateModified' => '2026-12-14',
+            'author' => ['@type' => 'Organization', 'name' => $site['name']],
             'publisher' => ['@id' => $clinicId],
         ];
     }

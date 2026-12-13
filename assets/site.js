@@ -202,7 +202,13 @@ function trackConversion(eventName, params) {
 document.addEventListener('click', event => {
     const phoneLink = event.target.closest('a[href^="tel:"]');
     if (phoneLink) {
-        trackConversion('phone_call_click', { phone_number: phoneLink.getAttribute('href').replace('tel:', '') });
+        const label = phoneLink.textContent.includes('50783') ? 'rohtak' : 'delhi';
+        trackConversion('phone_call_click', { centre: label });
+        return;
+    }
+    const waLink = event.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
+    if (waLink) {
+        trackConversion('whatsapp_click', { location: 'site_link' });
         return;
     }
     const mapLink = event.target.closest('a[rel="external"][href*="maps"]');
@@ -211,10 +217,7 @@ document.addEventListener('click', event => {
     }
 });
 
-document.querySelectorAll('form[action*="booking.php"]').forEach(form => {
-    form.addEventListener('submit', () => {
-        const centre = form.querySelector('[name="centre"]')?.value || '';
-        const treatment = form.querySelector('[name="treatment"]')?.value || '';
-        trackConversion('booking_form_submit', { centre, treatment });
-    });
-});
+// Track only confirmed booking redirect (?booking=received) — never failed submissions or PII
+if (new URLSearchParams(window.location.search).get('booking') === 'received' && document.querySelector('.form-message.success')) {
+    trackConversion('booking_request_confirmed', { status: 'received' });
+}

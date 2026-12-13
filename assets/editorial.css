@@ -204,6 +204,29 @@
 .guide-prompt li { display: flex; align-items: flex-start; gap: 10px; font-size: .95rem; line-height: 1.5; }
 .guide-prompt li .icon { color: var(--berry); margin-top: 3px; flex: 0 0 auto; }
 
+.editorial-review-box {
+    margin-top: 20px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #faf7f9;
+    font-size: .86rem;
+    color: var(--muted);
+}
+.review-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    color: var(--forest);
+}
+.review-note, .review-disclaimer { margin: 0 0 8px; line-height: 1.55; }
+.editorial-review-box .reading-source { margin-top: 10px; }
+.doctor-creds { color: var(--forest); font-size: .92rem; margin-bottom: 10px; }
+.doctor-reg-note { color: var(--muted); margin-top: 8px; }
+
 .article-stage .detail-panel {
     position: sticky;
     top: 24px;

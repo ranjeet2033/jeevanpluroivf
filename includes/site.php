@@ -15,6 +15,9 @@ return [
     'doctor' => [
         'name' => 'Dr. Priya Dahiya',
         'role' => 'Senior Infertility & IVF Specialist',
+        'qualifications' => 'MBBS, MD (Obstetrics & Gynaecology), DNB, Healthcare Management (ISB)',
+        'experience' => '21+ years of clinical experience in Obstetrics, Gynaecology & Reproductive Medicine',
+        'registration_status' => 'Medical registration number pending clinic confirmation',
         'photo' => 'assets/images/dr-priya-dahiya.webp',
         'profile' => 'https://pluro.in/doctors/dr-priya-dahiya',
     ],

@@ -15,6 +15,12 @@ foreach ($catalogue['pages'] as $pageKey => $pageMeta) {
     if ($pageKey === 'missing') {
         continue;
     }
+    if (str_ends_with($pageKey, '-centre')) {
+        $cSlug = substr($pageKey, 0, -7);
+        if (isset($site['centres'][$cSlug]) && !$site['centres'][$cSlug]['open']) {
+            continue;
+        }
+    }
     $file = __DIR__ . '/' . ($pageKey === 'home' ? 'index.php' : $pageKey . '.php');
     $mtime = max(@filemtime($file) ?: $libraryMtime, $libraryMtime);
     $url = $site['url'] . ($pageKey === 'home' ? '' : pageLink($pageKey));

@@ -42,9 +42,20 @@ $sectionLinks = array_keys($sections);
                     <ul><?php foreach ($notes as $note): ?><li><?= icon('check', 16) ?><span><?= h($note) ?></span></li><?php endforeach; ?></ul>
                 </section>
             <?php endif; ?>
-            <?php if ($source !== null): ?>
-                <p class="reading-source" lang="en-IN">Clinical reference: <a href="<?= h($content['sources'][$source][1]) ?>" rel="external"><?= h($content['sources'][$source][0]) ?> <?= icon('out', 14) ?></a></p>
-            <?php endif; ?>
+            <section class="editorial-review-box" aria-label="Medical authorship and disclaimer" lang="en-IN">
+                <div class="review-meta-row">
+                    <span><strong>Prepared by:</strong> <?= h($site['name']) ?> Editorial Team</span>
+                    <span><strong>Clinical review:</strong> Pending clinical review by <?= h($doctor['name']) ?></span>
+                    <span><strong>Last updated:</strong> <time datetime="2026-12-14">14 Dec 2026</time></span>
+                </div>
+                <?php if ($slot === 'treatments'): ?>
+                    <p class="review-note"><strong>Benefits, Eligibility &amp; Limitations:</strong> Suitability for this procedure depends on clinical evaluation, ovarian reserve, tubal/uterine findings, and partner parameters. Potential risks (such as medication side effects, cycle cancellation, or multiple pregnancy) are discussed individually before treatment; no pregnancy or IVF outcome can be guaranteed.</p>
+                <?php endif; ?>
+                <p class="review-disclaimer"><strong>Medical Disclaimer:</strong> This educational guide is for patient information only and does not replace an individual medical consultation, diagnosis, or treatment plan.</p>
+                <?php if ($source !== null): ?>
+                    <p class="reading-source">Authoritative reference: <a href="<?= h($content['sources'][$source][1]) ?>" rel="external"><?= h($content['sources'][$source][0]) ?> <?= icon('out', 14) ?></a></p>
+                <?php endif; ?>
+            </section>
         </article>
         <aside class="detail-panel" lang="en-IN">
             <?php if ($urgentGuide): ?>

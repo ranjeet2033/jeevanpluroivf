@@ -13,7 +13,9 @@
                 <p class="eyebrow banner-pill">Senior Specialist</p>
                 <h2>Consulting with <?= h($doctor['name']) ?></h2>
                 <p class="about-doctor-role"><?= h($doctor['role']) ?></p>
+                <p class="doctor-creds"><strong>Qualifications:</strong> <?= h($doctor['qualifications']) ?> · <?= h($doctor['experience']) ?></p>
                 <p>Dr. Priya Dahiya sees fertility patients at Jeevan Pluro in Paschim Vihar (New Delhi) and Tilak Nagar (Rohtak). Every consultation gives you unhurried space to review your history, evaluate prior reports, and plan evidence-based next steps.</p>
+                <p class="doctor-reg-note"><small><?= h($doctor['registration_status']) ?>.</small></p>
                 <div class="about-pillars">
                     <div class="about-pillar-item"><?= icon('heart', 18) ?><div><strong>Unhurried Care</strong><span>Clear answers in plain language</span></div></div>
                     <div class="about-pillar-item"><?= icon('flask', 18) ?><div><strong>IVF, IUI &amp; ICSI</strong><span>Personalised cycle planning</span></div></div>

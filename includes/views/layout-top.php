@@ -11,6 +11,9 @@
     <?php if ($pageKey !== 'missing'): ?>
         <link rel="canonical" href="<?= h($seo['canonical']) ?>">
     <?php endif; ?>
+    <?php foreach ($seo['hreflang'] ?? [] as $langCode => $altUrl): ?>
+        <link rel="alternate" hreflang="<?= h($langCode) ?>" href="<?= h($altUrl) ?>">
+    <?php endforeach; ?>
     <?php if (!empty($site['seo']['gsc_verification'])): ?>
         <meta name="google-site-verification" content="<?= h($site['seo']['gsc_verification']) ?>">
     <?php endif; ?>

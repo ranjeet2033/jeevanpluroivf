@@ -6,14 +6,21 @@
                 <span class="guide-step-num" aria-hidden="true">01</span>
                 <div class="guide-block-body">
                     <h2>Information from the booking form</h2>
-                    <p>The consultation form uses your name, mobile number, preferred centre and date, and any treatment interest you choose solely so our reception team can respond to your appointment request.</p>
+                    <p>The consultation form collects only your name, mobile number, preferred centre and date, and any treatment interest you select—solely with your explicit consent so our reception team can contact you to confirm your appointment.</p>
                 </div>
             </section>
             <section class="guide-block">
                 <span class="guide-step-num" aria-hidden="true">02</span>
                 <div class="guide-block-body">
-                    <h2>Questions about your request</h2>
-                    <p>If you have questions about the details you submitted or wish to update or withdraw an appointment enquiry, please contact the reception team at your preferred centre directly.</p>
+                    <h2>Storage, security &amp; analytics privacy</h2>
+                    <p>Submitted requests are stored in a private directory outside the public web root with CSRF, honeypot, and rate-limit protections. Personal or medical details from the form are never sent to analytics or advertising platforms.</p>
+                </div>
+            </section>
+            <section class="guide-block">
+                <span class="guide-step-num" aria-hidden="true">03</span>
+                <div class="guide-block-body">
+                    <h2>Data retention &amp; your rights</h2>
+                    <p>If you wish to review, update, or request deletion of an appointment enquiry you submitted, please contact the reception desk at your preferred centre directly by phone.</p>
                 </div>
             </section>
         </article>
