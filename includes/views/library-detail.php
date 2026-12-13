@@ -28,13 +28,22 @@ $sectionLinks = array_keys($sections);
         <div class="reading-layout">
         <article class="reading-content">
             <?php foreach ($sectionLinks as $index => $heading): ?>
-                <section class="guide-block" id="guide-<?= $index + 1 ?>"><h2><?= h($heading) ?></h2><p><?= h($sections[$heading]) ?></p></section>
+                <section class="guide-block" id="guide-<?= $index + 1 ?>">
+                    <span class="guide-step-num" aria-hidden="true"><?= sprintf('%02d', $index + 1) ?></span>
+                    <div class="guide-block-body">
+                        <h2><?= h($heading) ?></h2>
+                        <p><?= h($sections[$heading]) ?></p>
+                    </div>
+                </section>
             <?php endforeach; ?>
             <?php if ($notes): ?>
-                <section class="guide-prompt" id="guide-questions"><h2>Questions to ask</h2><ul><?php foreach ($notes as $note): ?><li><?= h($note) ?></li><?php endforeach; ?></ul></section>
+                <section class="guide-prompt" id="guide-questions">
+                    <h2>Questions to ask at your consultation</h2>
+                    <ul><?php foreach ($notes as $note): ?><li><?= icon('check', 16) ?><span><?= h($note) ?></span></li><?php endforeach; ?></ul>
+                </section>
             <?php endif; ?>
             <?php if ($source !== null): ?>
-                <p class="reading-source" lang="en-IN">Source <a href="<?= h($content['sources'][$source][1]) ?>" rel="external"><?= h($content['sources'][$source][0]) ?> <?= icon('out', 14) ?></a></p>
+                <p class="reading-source" lang="en-IN">Clinical reference: <a href="<?= h($content['sources'][$source][1]) ?>" rel="external"><?= h($content['sources'][$source][0]) ?> <?= icon('out', 14) ?></a></p>
             <?php endif; ?>
         </article>
         <aside class="detail-panel" lang="en-IN">
@@ -42,20 +51,40 @@ $sectionLinks = array_keys($sections);
                 <span class="treatment-icon"><?= icon('shield', 23) ?></span>
                 <h2>Urgent symptoms</h2>
                 <p>Seek emergency care immediately for sudden severe pain, fainting or marked dizziness in a possible pregnancy.</p>
+                <a class="button button-primary" href="<?= h(telephone($delhi['phone'])) ?>"><?= icon('phone', 16) ?> Call <?= h($delhi['phone']) ?></a>
             <?php else: ?>
-                <span class="treatment-icon"><?= icon('calendar', 23) ?></span>
-                <h2><?= $educationOnly ? 'Ask about this procedure' : 'Talk with a specialist' ?></h2>
-                <p><?= $educationOnly ? 'Call reception to check whether this procedure is available at your centre.' : 'Arrange a consultation in Delhi (Paschim Vihar) or Rohtak.' ?></p>
-                <a class="button button-primary" href="<?= h($educationOnly ? 'contact.php' : $bookingLink) ?>"><?= $educationOnly ? 'Contact Reception' : 'Book a Consultation' ?> <?= icon('arrow', 17) ?></a>
+                <div class="panel-doctor">
+                    <img src="<?= h($doctor['photo']) ?>" alt="<?= h($doctor['name']) ?>" width="96" height="96" loading="lazy">
+                    <div>
+                        <strong><?= h($doctor['name']) ?></strong>
+                        <small><?= h($doctor['role']) ?></small>
+                    </div>
+                </div>
+                <h2>Discuss this with a specialist</h2>
+                <p>Schedule a private consultation in Delhi (Paschim Vihar) or Rohtak to review your reports and next steps.</p>
+                <a class="button button-primary" href="<?= h($bookingLink) ?>">Book a Consultation <?= icon('arrow', 17) ?></a>
+                <div class="panel-phones">
+                    <?php foreach ($bookableCentres as $centre): ?>
+                        <a href="<?= h(telephone($centre['phone'])) ?>"><?= icon('phone', 14) ?> <span><?= h($centre['name']) ?>:</span> <?= h($centre['phone']) ?></a>
+                    <?php endforeach; ?>
+                </div>
             <?php endif; ?>
-            <a class="text-link back-to-list" href="<?= h(pageLink($parent)) ?>">Back to <?= h($collectionLabel) ?> <?= icon('arrow', 16) ?></a>
+            <a class="text-link back-to-list" href="<?= h(pageLink($parent)) ?>">All <?= h($collectionLabel) ?> <?= icon('arrow', 16) ?></a>
         </aside>
         </div>
         <section class="guide-related" aria-labelledby="guide-related-heading" lang="en-IN">
-            <h2 id="guide-related-heading">Related guides</h2>
-            <div class="inline-links">
-                <?php foreach (array_slice(array_diff_key($content['groups'][$slot], [$pageKey => true]), 0, 3, true) as $slug => [$relatedTitle]): ?>
-                    <a class="button button-outline" href="<?= h(pageLink($slug)) ?>"><?= h($relatedTitle) ?> <?= icon('arrow', 16) ?></a>
+            <div class="guide-related-head">
+                <h2 id="guide-related-heading">Related <?= h($collectionLabel) ?></h2>
+                <a class="text-link" href="<?= h(pageLink($parent)) ?>">View all <?= icon('arrow', 16) ?></a>
+            </div>
+            <div class="guide-related-grid">
+                <?php foreach (array_slice(array_diff_key($content['groups'][$slot], [$pageKey => true]), 0, 3, true) as $slug => [$relatedTitle, $relatedIntro]): ?>
+                    <article class="resource-card related-card">
+                        <span class="cover-category"><?= h($eyebrow = $catalogue['groups'][$slot][2]) ?></span>
+                        <h3><a href="<?= h(pageLink($slug)) ?>"><?= h($relatedTitle) ?></a></h3>
+                        <p><?= h($relatedIntro) ?></p>
+                        <a class="text-link" href="<?= h(pageLink($slug)) ?>">Read Guide <?= icon('arrow', 15) ?></a>
+                    </article>
                 <?php endforeach; ?>
             </div>
         </section>

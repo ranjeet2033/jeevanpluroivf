@@ -1,4 +1,6 @@
 User-agent: *
+Allow: /
 Disallow: /includes/
+Disallow: /*.json$
 
 Sitemap: https://jeevanpluroivf.in/sitemap.php

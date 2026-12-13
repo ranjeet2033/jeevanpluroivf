@@ -10,6 +10,7 @@ define('JEEVAN_SITE', true);
 date_default_timezone_set('Asia/Kolkata');
 $site = require __DIR__ . '/site.php';
 require __DIR__ . '/helpers.php';
+require __DIR__ . '/seo.php';
 $media = require __DIR__ . '/media.php';
 $catalogue = require __DIR__ . '/pages.php';
 $pages = $catalogue['pages'];
@@ -20,7 +21,13 @@ $rohtak = $site['centres']['rohtak'];
 $doctor = $site['doctor'];
 $bookableCentres = array_filter($site['centres'], static fn(array $centre): bool => $centre['open']);
 
-if ($home && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+if ($home && PHP_SAPI !== 'cli' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+    $reqPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '';
+    if (str_ends_with($reqPath, '/index.php')) {
+        $qs = $_SERVER['QUERY_STRING'] ?? '';
+        header('Location: ./' . ($qs !== '' ? '?' . $qs : ''), true, 301);
+        exit;
+    }
     $legacy = array_intersect_key($_GET, array_flip(['centre', 'treatment']));
     if ($legacy) {
         header('Location: booking.php?' . http_build_query($legacy) . '#booking', true, 302);
@@ -86,12 +93,16 @@ $navMenu = [
     'treatments' => [
         'label' => 'Fertility Treatments',
         'children' => [
-            'ivf' => ['label' => 'IVF Treatment'],
-            'iui' => ['label' => 'IUI Treatment'],
-            'icsi' => ['label' => 'ICSI Treatment'],
-            'assisted-hatching' => ['label' => 'Laser Assisted Hatching Treatment'],
-            'blastocyst-transfer' => ['label' => 'Blastocyst Culture and Transfer Treatment'],
-            'freezing' => ['label' => 'Egg & Embryo Freezing'],
+            'ivf' => ['label' => 'IVF (In Vitro Fertilization)'],
+            'iui' => ['label' => 'IUI (Intrauterine Insemination)'],
+            'icsi' => ['label' => 'ICSI (Intracytoplasmic Sperm Injection)'],
+            'assisted-hatching' => ['label' => 'Laser Assisted Hatching'],
+            'blastocyst-transfer' => ['label' => 'Blastocyst Culture'],
+            'freezing' => ['label' => 'Oocyte (Egg) Freezing'],
+            'hysteroscopy-laparoscopy' => ['label' => 'Hysteroscopy & Laparoscopic Procedures'],
+            'embryo-glue' => ['label' => 'Embryo Glue Technique'],
+            'frozen-embryo-transfer' => ['label' => 'Frozen Embryo Transfer (FET)'],
+            'ohss-management' => ['label' => 'Ovarian Hyperstimulation Syndrome (OHSS) Management'],
             'male-fertility' => ['label' => 'Male Fertility Care'],
             'ultrasound' => ['label' => 'Obstetric Ultrasound'],
         ],
@@ -120,6 +131,8 @@ $faqs = [
 $resourceKeys = ['doctor-advice', 'second-opinion', 'faqs', 'gallery', 'blog', 'patient-stories', 'about', 'contact'];
 $resourceSection = in_array($pageKey, $resourceKeys, true) || $parent === 'blog';
 $pageLanguage = in_array($pageKey, ['unexplained-infertility-hindi', 'understanding-ivf-outcomes'], true) ? 'hi-IN' : 'en-IN';
+$seo = buildPageSeo($pageKey, $pageTitle, $pageIntro, $parent, $slot, $site, $pages, $media, $pageLanguage);
+$jsonLd = buildJsonLdSchemas($pageKey, $pageTitle, $seo, $parent, $slot, $site, $pages, $faqs, $pageLanguage);
 
 header('Content-Type: text/html; charset=UTF-8');
 header('X-Content-Type-Options: nosniff');

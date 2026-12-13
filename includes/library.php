@@ -22,38 +22,66 @@ $sources = [
 
 $library = [
     'treatments' => [
-        'ivf' => ['In Vitro Fertilisation (IVF)', 'Learn what an IVF cycle involves and what to discuss before choosing a plan.', [
-            'How IVF works' => 'Eggs and sperm are brought together in a laboratory. If embryos develop, the clinic and patient discuss transfer and, where appropriate, freezing for future use.',
-            'What to ask at your visit' => 'Ask which investigations you need, what the monitoring schedule may look like, and what could change your plan during the cycle.',
+        'ivf' => ['IVF (In Vitro Fertilization)', 'A structured multi-step fertility treatment where eggs are fertilised by sperm in an embryology laboratory.', [
+            'When IVF is recommended' => 'In vitro fertilisation may be discussed when fallopian tubes are blocked, ovulation or sperm parameters require laboratory assistance, endometriosis affects conception, or earlier treatments such as IUI have not succeeded.',
+            'Step-by-step IVF cycle' => 'An IVF cycle typically includes ovarian stimulation with hormone injections, ultrasound and blood monitoring, egg retrieval under light sedation, fertilisation in the lab, embryo culture for 3 to 5 days, and embryo transfer into the uterus.',
+            'What to ask at your visit' => 'Ask which stimulation protocol suits your ovarian reserve, whether fresh or frozen transfer is planned, how embryo updates are shared, and for an itemised cost estimate before starting.',
         ], 'ivf'],
-        'iui' => ['Intrauterine Insemination (IUI)', 'A guide to the procedure and the decisions that come before it.', [
-            'What happens during IUI?' => 'A clinician places a prepared sperm sample into the uterus around ovulation. The timing and the monitoring plan depend on your circumstances.',
-            'Questions for your specialist' => 'Ask whether any tests are needed, how the appointment will be timed and what you would review together if the first attempt is unsuccessful.',
+        'iui' => ['IUI (Intrauterine Insemination)', 'A minimally invasive fertility procedure that places washed, concentrated sperm directly into the uterus around ovulation.', [
+            'Who may benefit from IUI' => 'IUI is commonly considered for mild male factor fertility, cervical mucus factors, ovulation disorders paired with ovulation induction, or unexplained infertility when at least one fallopian tube is open.',
+            'What happens during the procedure' => 'Before insemination, a semen sample is washed in the laboratory to select motile sperm. Using a thin, flexible catheter, the clinician gently places the prepared sample into the uterus—usually taking only a few minutes without anaesthesia.',
+            'Questions for your specialist' => 'Ask whether natural-cycle or medicated IUI is advised, how ovulation timing will be tracked with ultrasound, and how many cycles are reasonable before reviewing next steps.',
         ], 'iui'],
-        'icsi' => ['Intracytoplasmic Sperm Injection (ICSI)', 'Understand how ICSI fits into an IVF cycle.', [
-            'How ICSI differs within IVF' => 'With ICSI, an embryologist injects one sperm into an egg to assist fertilisation. This may be discussed when sperm quality or prior fertilisation is a concern.',
-            'What to discuss' => 'Ask why ICSI is being considered in your case, what its limitations are and how the clinic will share fertilisation results with you.',
+        'icsi' => ['ICSI (Intracytoplasmic Sperm Injection)', 'A specialised laboratory technique used during IVF where a single healthy sperm is injected directly into a mature egg.', [
+            'How ICSI differs from standard IVF' => 'In conventional IVF, prepared sperm and eggs are placed together in a dish to fertilise naturally. With ICSI, an embryologist uses a high-powered microscope and fine glass micropipette to place one selected sperm directly inside each mature egg.',
+            'When ICSI is considered' => 'ICSI is particularly helpful when sperm count, motility or morphology is low, when surgically retrieved sperm is used, or when a previous IVF cycle had low or failed fertilisation.',
+            'What to discuss' => 'Ask why ICSI is recommended for your case, how mature eggs are assessed before injection, and when the embryology team shares fertilisation results.',
         ], 'icsi'],
-        'freezing' => ['Egg & Embryo Freezing', 'Prepare for a fertility preservation consultation.', [
-            'Two options to discuss' => 'Egg freezing stores unfertilised eggs. Embryo freezing stores embryos created with eggs and sperm during IVF. Ask how each option aligns with your circumstances and plans.',
-            'Planning ahead' => 'Bring your questions about timing, storage arrangements, consent and ongoing costs. Ask what to expect when you are ready to discuss using stored eggs or embryos.',
-        ], 'age'],
-        'male-fertility' => ['Male Fertility Care', 'Start with an assessment and a conversation about the next steps.', [
-            'Preparing for an evaluation' => 'Bring any previous semen analysis reports and a list of current medicines. The specialist may ask about health history and earlier treatment.',
-            'Planning together' => 'A fertility evaluation can consider both partners in parallel. Ask when a repeat analysis or a referral might be appropriate and what each result could change.',
-        ], 'evaluation'],
-        'ultrasound' => ['Obstetric Ultrasound', 'Find out what to bring and who will review your scan.', [
-            'Why a scan might be arranged' => 'Pregnancy scans may check dates, growth or other findings depending on why the clinician requested the scan and how far along the pregnancy is.',
-            'Booking a recommended scan' => 'Call the centre with your referral. Ask about availability, preparation and when you will receive the report. Bring previous scan reports if you have them.',
-        ], 'ultrasound'],
-        'assisted-hatching' => ['Laser-Assisted Hatching', 'An educational guide to an optional IVF add-on.', [
-            'What the term means' => 'Assisted hatching involves making an opening in the outer layer of an embryo. A laser is one method used to do this.',
-            'Why the evidence matters' => 'Research has not established a benefit for routine use. Ask how the evidence applies to you, what the risks or costs are and whether the clinic offers it.',
+        'assisted-hatching' => ['Laser Assisted Hatching', 'A precision laboratory technique that creates a tiny opening in the outer shell of an embryo before transfer.', [
+            'What the zona pellucida does' => 'Every early embryo is surrounded by a protective outer layer called the zona pellucida. Before an embryo can implant in the uterine lining, it must naturally hatch out of this shell.',
+            'How laser assisted hatching is performed' => 'Using a focused, non-contact infrared laser pulse in the embryology lab, a microscopic thinning or opening is made in the outer shell just before embryo transfer.',
+            'Evidence and suitability' => 'Routine use is not needed for every patient. Ask your specialist whether factors such as maternal age, frozen-thawed embryos, or a thickened outer shell make assisted hatching worth considering in your plan.',
         ], 'hatching'],
-        'blastocyst-transfer' => ['Blastocyst Culture & Transfer', 'Understand a term that may come up during IVF planning.', [
-            'What a blastocyst is' => 'A blastocyst is a later stage of early embryo development. Some IVF plans include growing embryos to this stage before a possible transfer or freezing.',
-            'How timing is discussed' => 'Ask how the clinic decides on a transfer day, what will happen if embryos develop at different rates and how the team will update you.',
+        'blastocyst-transfer' => ['Blastocyst Culture & Transfer', 'Growing embryos in the laboratory until Day 5 or Day 6 before selecting the most developed embryo for transfer or freezing.', [
+            'What a blastocyst is' => 'By Day 5 or Day 6 after fertilisation, a healthy embryo develops into a blastocyst containing two distinct cell groups: the inner cell mass (which forms the baby) and the trophectoderm (which forms the placenta).',
+            'Why extended culture can help' => 'Culturing embryos to the blastocyst stage allows the embryology team to observe which embryos continue developing past Day 3, supporting single-embryo transfer decisions and higher implantation efficiency per transfer.',
+            'What to ask your clinic' => 'Ask how many embryos are typically recommended to reach Day 5, how the lab updates you on Day 1, Day 3 and Day 5, and how surplus blastocysts are vitrified.',
         ], 'blastocyst'],
+        'freezing' => ['Oocyte (Egg) & Embryo Freezing', 'Rapid vitrification technology to preserve unfertilised eggs or embryos at ultra-low temperatures for future family building.', [
+            'Egg freezing vs embryo freezing' => 'Oocyte freezing preserves unfertilised eggs—ideal for women wishing to defer childbearing or before medical treatments that may affect ovarian reserve. Embryo freezing preserves fertilised embryos created during an IVF or ICSI cycle.',
+            'How vitrification works' => 'Modern clinics use flash-freezing (vitrification), which cools eggs or embryos so rapidly that damaging ice crystals cannot form, supporting high survival rates upon thawing.',
+            'Planning ahead' => 'Ask about ovarian reserve testing before starting, expected egg yield for your age, annual storage arrangements, and consent documentation.',
+        ], 'age'],
+        'hysteroscopy-laparoscopy' => ['Hysteroscopy & Laparoscopic Procedures', 'Minimally invasive diagnostic and corrective procedures to evaluate and treat the uterine cavity, tubes and pelvis.', [
+            'Hysteroscopy for the uterine cavity' => 'A thin, lighted telescope (hysteroscope) is passed gently through the cervix—without any abdominal incision—to inspect the uterine lining and treat polyps, small fibroids, adhesions or a uterine septum.',
+            'Laparoscopy for pelvic & tubal health' => 'Performed through tiny keyhole incisions under anaesthesia, laparoscopy lets the surgeon directly view the ovaries, fallopian tubes and pelvis, treat endometriosis, remove ovarian cysts, or address tubal fluid (hydrosalpinx) before IVF.',
+            'Recovery and timing' => 'Most diagnostic hysteroscopies are day-care procedures with quick recovery. Ask your specialist whether imaging alone is sufficient or if a keyhole procedure could improve your fertility outlook.',
+        ], 'evaluation'],
+        'embryo-glue' => ['Embryo Glue Technique', 'A specialised hyaluronan-enriched transfer medium designed to support embryo attachment to the uterine lining.', [
+            'What Embryo Glue is' => 'Despite its name, Embryo Glue is not an adhesive—it is a specialised culture medium containing a high concentration of hyaluronan (hyaluronic acid) and recombinant albumin, substances naturally present in the uterus around implantation.',
+            'How it is used during transfer' => 'Shortly before embryo transfer, the selected embryo is placed into this hyaluronan-rich medium so that it enters the uterine cavity alongside the supportive solution.',
+            'Questions for your specialist' => 'Clinical evidence varies across patient groups. Ask whether hyaluronan-enriched transfer medium is offered at your centre, what additional cost applies, and whether it is relevant to your history.',
+        ], 'ivf'],
+        'frozen-embryo-transfer' => ['Frozen Embryo Transfer (FET)', 'Thawing and transferring a previously vitrified embryo into a carefully prepared uterus in a subsequent cycle.', [
+            'Why FET is commonly chosen' => 'A frozen embryo transfer allows the uterus to recover after ovarian stimulation, reduces the risk of OHSS, enables genetic testing (PGT) when needed, and allows surplus embryos from one egg retrieval to be used later.',
+            'Preparing the uterine lining' => 'Your specialist may plan a natural FET cycle (tracking your own ovulation) or a hormone-prepared cycle using oestrogen and progesterone to thicken and synchronise the endometrium before thawing and transfer.',
+            'What to expect on transfer day' => 'Thawing takes place in the morning and transfer is a quick, painless outpatient procedure guided by abdominal ultrasound. Ask when your pregnancy blood test (beta-hCG) will be scheduled.',
+        ], 'blastocyst'],
+        'ohss-management' => ['Ovarian Hyperstimulation Syndrome (OHSS) Management', 'Proactive prevention, early monitoring and supportive care to keep ovarian stimulation safe and comfortable.', [
+            'Understanding OHSS' => 'OHSS occurs when the ovaries respond strongly to fertility stimulation medicines, causing enlarged ovaries, fluid shifts and abdominal bloating. Most cases are mild and resolve within days, while moderate to severe OHSS requires close medical supervision.',
+            'How clinics prevent OHSS' => 'Modern protocols reduce OHSS risk significantly through tailored gonadotropin dosing, antagonist protocols, GnRH agonist trigger shots instead of hCG, and a "freeze-all" strategy with delayed Frozen Embryo Transfer.',
+            'When to contact your clinic' => 'Report rapid weight gain, persistent abdominal swelling, nausea, reduced urine output or shortness of breath immediately so your team can monitor hydration and provide timely supportive care.',
+        ], 'evaluation'],
+        'male-fertility' => ['Male Fertility Care', 'Comprehensive male factor evaluation, semen analysis and targeted fertility planning for both partners.', [
+            'Why male evaluation matters' => 'Male factors contribute to roughly 40–50% of fertility challenges. Evaluating both partners early prevents delays and helps tailor the right treatment—from lifestyle optimisation to IUI or ICSI.',
+            'What an assessment includes' => 'A standard semen analysis checks sperm count, motility and morphology. Depending on results, your specialist may discuss hormone testing, scrotal ultrasound, DNA fragmentation or urology review.',
+            'Planning together' => 'Bring any prior semen reports and a list of regular medicines or supplements. Ask how lifestyle factors, temperature exposure or varicocele findings could affect your plan.',
+        ], 'evaluation'],
+        'ultrasound' => ['Obstetric & Fertility Ultrasound', 'High-resolution ultrasound scanning for follicle tracking, uterine assessment and early pregnancy monitoring.', [
+            'Role in fertility & pregnancy' => 'Ultrasound scans are essential at every stage—from baseline antral follicle counts and ovulation/IVF follicle tracking to checking endometrial thickness and confirming early pregnancy heartbeat and growth.',
+            'Preparing for your scan' => 'Some pelvic or abdominal scans require a comfortably full bladder, while transvaginal fertility scans are usually done with an empty bladder. Reception will confirm preparation instructions when booking.',
+            'Reports and follow-up' => 'Bring previous scan reports so measurements can be compared over time. Your clinician will review the findings directly with you to guide next steps.',
+        ], 'ultrasound'],
     ],
     'conditions' => [
         'pcos' => ['PCOS & Fertility', 'Understand why irregular ovulation may come up in a fertility assessment.', [

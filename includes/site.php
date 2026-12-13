@@ -6,6 +6,12 @@ return [
     'url' => 'https://jeevanpluroivf.in/',
     // Use an existing private directory outside the website root to enable submissions.
     'booking_directory' => getenv('JEEVAN_BOOKING_DIR') ?: '',
+    'seo' => [
+        'gsc_verification' => getenv('JEEVAN_GSC_VERIFICATION') ?: '',
+        'bing_verification' => getenv('JEEVAN_BING_VERIFICATION') ?: '',
+        'ga4_id' => getenv('JEEVAN_GA4_ID') ?: '',
+        'gtm_id' => getenv('JEEVAN_GTM_ID') ?: '',
+    ],
     'doctor' => [
         'name' => 'Dr. Priya Dahiya',
         'role' => 'Senior Infertility & IVF Specialist',

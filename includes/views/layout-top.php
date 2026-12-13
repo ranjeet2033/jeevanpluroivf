@@ -5,23 +5,43 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#4c2737">
-    <title><?= h($home ? $site['name'] . ' | Delhi & Rohtak' : $pageTitle . ' | ' . $site['name']) ?></title>
-    <meta name="description" content="<?= h($pageIntro) ?>">
-    <?php if ($pageKey === 'missing'): ?>
-        <meta name="robots" content="noindex">
-    <?php else: ?>
-        <link rel="canonical" href="<?= h($site['url'] . ($home ? '' : pageLink($pageKey))) ?>">
+    <title><?= h($seo['title']) ?></title>
+    <meta name="description" content="<?= h($seo['description']) ?>">
+    <meta name="robots" content="<?= h($seo['robots']) ?>">
+    <?php if ($pageKey !== 'missing'): ?>
+        <link rel="canonical" href="<?= h($seo['canonical']) ?>">
     <?php endif; ?>
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="<?= h($home ? $site['name'] : $pageTitle) ?>">
-    <meta property="og:description" content="<?= h($pageIntro) ?>">
-    <meta property="og:image" content="<?= h($site['url'] . 'assets/images/' . ($bannerMedia[0] ?? 'family-care') . '.webp') ?>">
+    <?php if (!empty($site['seo']['gsc_verification'])): ?>
+        <meta name="google-site-verification" content="<?= h($site['seo']['gsc_verification']) ?>">
+    <?php endif; ?>
+    <?php if (!empty($site['seo']['bing_verification'])): ?>
+        <meta name="msvalidate.01" content="<?= h($site['seo']['bing_verification']) ?>">
+    <?php endif; ?>
+    <meta property="og:type" content="<?= h($seo['og_type']) ?>">
+    <meta property="og:site_name" content="<?= h($site['name']) ?>">
+    <meta property="og:locale" content="<?= h($seo['locale']) ?>">
+    <meta property="og:title" content="<?= h($seo['title']) ?>">
+    <meta property="og:description" content="<?= h($seo['description']) ?>">
+    <meta property="og:url" content="<?= h($seo['canonical']) ?>">
+    <meta property="og:image" content="<?= h($seo['og_image']) ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= h($seo['title']) ?>">
+    <meta name="twitter:description" content="<?= h($seo['description']) ?>">
+    <meta name="twitter:image" content="<?= h($seo['og_image']) ?>">
     <link rel="icon" href="assets/images/favicon.png" type="image/png">
     <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/site.css">
-    <link rel="stylesheet" href="assets/editorial.css">
-    <?php if ($home): ?><link rel="stylesheet" href="assets/home.css"><?php endif; ?>
-    <script src="assets/site.js" defer></script>
+    <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/site.css?v=<?= @filemtime(__DIR__ . '/../../assets/site.css') ?: 1 ?>">
+    <link rel="stylesheet" href="assets/editorial.css?v=<?= @filemtime(__DIR__ . '/../../assets/editorial.css') ?: 1 ?>">
+    <?php if ($home): ?><link rel="stylesheet" href="assets/home.css?v=<?= @filemtime(__DIR__ . '/../../assets/home.css') ?: 1 ?>"><?php endif; ?>
+    <script src="assets/site.js?v=<?= @filemtime(__DIR__ . '/../../assets/site.js') ?: 1 ?>" defer></script>
+    <?php if ($jsonLd !== []): ?>
+        <script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+    <?php endif; ?>
+    <?php if (!empty($site['seo']['ga4_id'])): ?>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=<?= h($site['seo']['ga4_id']) ?>"></script>
+        <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','<?= h($site['seo']['ga4_id']) ?>');</script>
+    <?php endif; ?>
 </head>
 <body id="top" class="<?= $home ? 'home-page' : 'inner-page' ?>">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,9 +57,17 @@
     </div>
     <div class="navigation">
         <div class="wrap nav-inner">
+            <a class="header-utility header-utility-left" href="<?= h(telephone($delhi['phone'])) ?>">
+                <small>Instant Appointment</small>
+                <strong><?= h($delhi['phone']) ?></strong>
+            </a>
             <a class="brand" href="./" aria-label="Jeevan Pluro Fertility and IVF home"<?= $home ? ' aria-current="page"' : '' ?>>
                 <img src="assets/images/jeevan-mark.webp" width="46" height="46" alt="">
                 <span><strong>Jeevan <b>Pluro</b></strong><small>Fertility &amp; IVF</small></span>
+            </a>
+            <a class="header-utility header-utility-right" href="booking.php">
+                <small>Request an</small>
+                <strong>Get Appointment</strong>
             </a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden><?= icon('menu', 24) ?> <span class="sr-only">Open menu</span></button>
             <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">

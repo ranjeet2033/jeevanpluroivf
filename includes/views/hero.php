@@ -3,6 +3,31 @@
     <div class="hero-bg-media" aria-hidden="true">
         <img src="assets/images/family-care.webp" srcset="assets/images/family-care-small.webp 600w, assets/images/family-care.webp 1440w" sizes="100vw" alt="" width="1440" height="960" fetchpriority="high">
     </div>
+    <div class="home-mobile-slider-wrap">
+        <div class="banner-slider home-mobile-slider" data-banner-slider aria-label="Clinic highlights slider">
+            <div class="banner-slider-track">
+                <?php
+                $heroSlides = [
+                    ['promo-banner-1', 'Jeevan Pluro Fertility and IVF — Bringing Hope To Life'],
+                    ['promo-banner-2', 'Dr. Priya Dahiya — Senior Infertility and IVF Specialist'],
+                    ['promo-banner-3', 'IVF and Fertility Treatments — Personalised Care'],
+                    ['promo-banner-4', 'Comprehensive Fertility and Pregnancy Care at Jeevan Pluro'],
+                ];
+                foreach ($heroSlides as $idx => [$slideImg, $slideAlt]): ?>
+                    <figure class="banner-slide">
+                        <img src="assets/images/<?= h($slideImg) ?>.webp" alt="<?= h($slideAlt) ?>" width="1200" height="900" <?= $idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
+                    </figure>
+                <?php endforeach; ?>
+            </div>
+            <button class="banner-slider-btn banner-slider-prev" type="button" aria-label="Previous slide"><?= icon('chevron', 16) ?></button>
+            <button class="banner-slider-btn banner-slider-next" type="button" aria-label="Next slide"><?= icon('chevron', 16) ?></button>
+            <div class="banner-slider-dots" role="tablist" aria-label="Choose slide">
+                <?php foreach ($heroSlides as $idx => $s): ?>
+                    <button class="banner-dot<?= $idx === 0 ? ' is-active' : '' ?>" type="button" data-slide="<?= $idx ?>" aria-label="Slide <?= $idx + 1 ?>" aria-selected="<?= $idx === 0 ? 'true' : 'false' ?>"></button>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </div>
     <div class="wrap home-hero-layout">
         <div class="home-hero-copy">
             <p class="eyebrow"><span class="eyebrow-dot"></span> Fertility &amp; IVF in Delhi &amp; Haryana</p>

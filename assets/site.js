@@ -121,3 +121,100 @@ if (journeyTabs.length) {
         });
     });
 }
+
+document.querySelectorAll('[data-banner-slider]').forEach(slider => {
+    const track = slider.querySelector('.banner-slider-track');
+    const slides = slider.querySelectorAll('.banner-slide');
+    const dots = slider.querySelectorAll('.banner-dot');
+    const prevBtn = slider.querySelector('.banner-slider-prev');
+    const nextBtn = slider.querySelector('.banner-slider-next');
+    if (!track || slides.length < 2) return;
+
+    const mobileMq = window.matchMedia('(max-width: 740px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeIndex = 0;
+    let timer = null;
+
+    const updateDots = index => {
+        activeIndex = index;
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('is-active', i === index);
+            dot.setAttribute('aria-selected', String(i === index));
+        });
+    };
+
+    const goTo = index => {
+        const targetIndex = (index + slides.length) % slides.length;
+        const width = track.clientWidth;
+        if (width > 0) {
+            track.scrollTo({
+                left: targetIndex * width,
+                behavior: reducedMotion.matches ? 'instant' : 'smooth',
+            });
+        }
+        updateDots(targetIndex);
+    };
+
+    const stopAuto = () => {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+    };
+
+    const startAuto = () => {
+        stopAuto();
+        if (!mobileMq.matches || reducedMotion.matches) return;
+        timer = setInterval(() => goTo(activeIndex + 1), 4500);
+    };
+
+    prevBtn?.addEventListener('click', () => { stopAuto(); goTo(activeIndex - 1); startAuto(); });
+    nextBtn?.addEventListener('click', () => { stopAuto(); goTo(activeIndex + 1); startAuto(); });
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => { stopAuto(); goTo(i); startAuto(); });
+    });
+
+    track.addEventListener('scroll', () => {
+        const width = track.clientWidth;
+        if (width > 0) {
+            const idx = Math.round(track.scrollLeft / width);
+            if (idx !== activeIndex && idx >= 0 && idx < slides.length) {
+                updateDots(idx);
+            }
+        }
+    }, { passive: true });
+
+    slider.addEventListener('touchstart', stopAuto, { passive: true });
+    slider.addEventListener('touchend', startAuto, { passive: true });
+    mobileMq.addEventListener('change', startAuto);
+    startAuto();
+});
+
+// Conversion tracking hooks for GA4 / GTM (active when gtag or dataLayer is configured)
+function trackConversion(eventName, params) {
+    if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+    } else if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({ event: eventName, ...params });
+    }
+}
+
+document.addEventListener('click', event => {
+    const phoneLink = event.target.closest('a[href^="tel:"]');
+    if (phoneLink) {
+        trackConversion('phone_call_click', { phone_number: phoneLink.getAttribute('href').replace('tel:', '') });
+        return;
+    }
+    const mapLink = event.target.closest('a[rel="external"][href*="maps"]');
+    if (mapLink) {
+        trackConversion('directions_click', { destination: mapLink.textContent.trim() });
+    }
+});
+
+document.querySelectorAll('form[action*="booking.php"]').forEach(form => {
+    form.addEventListener('submit', () => {
+        const centre = form.querySelector('[name="centre"]')?.value || '';
+        const treatment = form.querySelector('[name="treatment"]')?.value || '';
+        trackConversion('booking_form_submit', { centre, treatment });
+    });
+});
