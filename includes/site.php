@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+
+return [
+    'name' => 'Jeevan Pluro Fertility & IVF',
+    'url' => 'https://jeevanpluroivf.in/',
+    // Use an existing private directory outside the website root to enable submissions.
+    'booking_directory' => getenv('JEEVAN_BOOKING_DIR') ?: '',
+    'doctor' => [
+        'name' => 'Dr. Priya Dahiya',
+        'role' => 'Senior Infertility & IVF Specialist',
+        'photo' => 'assets/images/dr-priya-dahiya.webp',
+        'profile' => 'https://pluro.in/doctors/dr-priya-dahiya',
+    ],
+    'centres' => [
+        'delhi' => ['name' => 'Delhi', 'area' => 'Paschim Vihar', 'region' => 'New Delhi', 'address' => 'Ground Floor, 6, Avtar Enclave, Paschim Vihar, New Delhi 110063', 'phone' => '+91 89290 50782', 'map' => 'https://maps.app.goo.gl/1vFqNqd4k3cg4YkZ7', 'open' => true],
+        'rohtak' => ['name' => 'Rohtak', 'area' => 'Tilak Nagar', 'region' => 'Haryana', 'address' => 'Ground Floor, 344/29, Delhi Bypass Road, next to Bharat Petrol Pump, Tilak Nagar, Rohtak 124001', 'phone' => '+91 89290 50783', 'map' => 'https://maps.app.goo.gl/uCSTYKPUdomewrEY8', 'open' => true],
+        'sonipat' => ['name' => 'Sonipat', 'area' => 'Sector 14', 'region' => 'Haryana', 'address' => 'Sector 14 Main Market Road, near Atlas Chowk, Sonipat 131001', 'phone' => '', 'map' => '', 'open' => false],
+        'jind' => ['name' => 'Jind', 'area' => 'Safidon Road', 'region' => 'Haryana', 'address' => 'Safidon Road, opposite District Civil Hospital, Jind 126102', 'phone' => '', 'map' => '', 'open' => false],
+        'bhiwani' => ['name' => 'Bhiwani', 'area' => 'Circular Road', 'region' => 'Haryana', 'address' => 'Circular Road, near Ghanta Ghar Chowk, Bhiwani 127021', 'phone' => '', 'map' => '', 'open' => false],
+    ],
+    'treatments' => [
+        'ivf' => ['name' => 'IVF', 'icon' => 'flask', 'detail' => 'In vitro fertilisation combines eggs and sperm in a lab. A clinician can explain when IVF may be an option.'],
+        'iui' => ['name' => 'IUI', 'icon' => 'heart', 'detail' => 'Intrauterine insemination places prepared sperm in the uterus around the time of ovulation.'],
+        'icsi' => ['name' => 'ICSI', 'icon' => 'scope', 'detail' => 'A technique used during IVF where a single sperm is injected into an egg to assist fertilisation.'],
+        'freezing' => ['name' => 'Egg & Embryo Freezing', 'icon' => 'snow', 'detail' => 'Discuss fertility preservation options, including freezing eggs or embryos for possible future use.'],
+        'male-fertility' => ['name' => 'Male Fertility Care', 'icon' => 'shield', 'detail' => 'An evaluation can help identify factors affecting male fertility and guide what to discuss next.'],
+        'ultrasound' => ['name' => 'Obstetric Ultrasound', 'icon' => 'activity', 'detail' => 'Ask reception about appointment availability for ultrasound and monitoring recommended by your clinician.'],
+    ],
+];
