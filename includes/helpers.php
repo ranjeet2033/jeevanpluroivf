@@ -35,6 +35,7 @@ function icon(string $name, int $size = 20): string
         'plus' => '<path d="M12 5v14M5 12h14"/>',
         'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
         'chevron' => '<path d="m6 9 6 6 6-6"/>',
+        'instagram' => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
     ];
 
     return '<svg class="icon" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($paths[$name] ?? '') . '</svg>';

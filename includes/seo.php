@@ -94,14 +94,20 @@ function buildPageSeo(
         $seoTitle = $overrides[$pageKey]['title'];
         $seoDesc = $overrides[$pageKey]['description'];
     } elseif ($slot === 'treatments') {
-        $seoTitle = $pageTitle . ' in Delhi & Rohtak | Jeevan Pluro IVF';
-        $seoDesc = $pageIntro . ' Consult Dr. Priya Dahiya at Jeevan Pluro Fertility & IVF in Paschim Vihar, Delhi and Rohtak.';
+        $baseTitle = mb_strlen($pageTitle) > 45 ? str_replace('Ovarian Hyperstimulation Syndrome (OHSS) Management', 'OHSS Prevention & Management', $pageTitle) : $pageTitle;
+        $seoTitle = $baseTitle . ' in Delhi & Rohtak | Jeevan Pluro';
+        $seoDesc = mb_strlen($pageIntro) > 110
+            ? $pageIntro . ' Consult Dr. Priya Dahiya in Delhi & Rohtak.'
+            : $pageIntro . ' Consult Dr. Priya Dahiya at Jeevan Pluro (Delhi & Rohtak).';
     } elseif ($slot === 'conditions') {
-        $seoTitle = $pageTitle . ': Causes, Evaluation & Care | Jeevan Pluro';
-        $seoDesc = $pageIntro . ' Discuss assessment and personalised fertility care at Jeevan Pluro in Delhi and Rohtak.';
+        $baseTitle = mb_strlen($pageTitle) > 42 ? str_replace(' (Septum, Shape Issues)', '', $pageTitle) : $pageTitle;
+        $seoTitle = $baseTitle . ': Causes & Care | Jeevan Pluro';
+        $seoDesc = $pageIntro . ' Discuss evaluation and fertility care at Jeevan Pluro (Delhi & Rohtak).';
     } elseif ($slot === 'articles') {
-        $seoTitle = $pageTitle . ' | Jeevan Pluro Fertility Blog';
-        $seoDesc = $pageIntro;
+        $seoTitle = $pageTitle . ' | Jeevan Pluro Blog';
+        $seoDesc = mb_strlen($pageIntro) < 85
+            ? $pageIntro . ' Read this patient guide from Jeevan Pluro Fertility & IVF in Delhi and Rohtak.'
+            : $pageIntro;
     } elseif (str_ends_with($pageKey, '-centre')) {
         $seoTitle = $pageTitle . ' | Jeevan Pluro Fertility & IVF';
         $seoDesc = $pageTitle . ' (' . $pageIntro . '). Contact Jeevan Pluro reception for directions, clinic updates, and consultation bookings.';
@@ -197,6 +203,7 @@ function buildJsonLdSchemas(
             'telephone' => $site['centres']['delhi']['phone'],
             'medicalSpecialty' => 'ReproductiveMedicine',
             'areaServed' => ['New Delhi', 'Rohtak', 'Haryana'],
+            'sameAs' => array_values(array_filter([$site['social']['instagram'] ?? ''])),
             'department' => $departments,
             'contactPoint' => array_map(static fn(array $c): array => [
                 '@type' => 'ContactPoint',
@@ -217,7 +224,12 @@ function buildJsonLdSchemas(
     ];
 
     $pageNode = [
-        '@type' => $pageKey === 'about' ? 'AboutPage' : ($pageKey === 'contact' ? 'ContactPage' : 'WebPage'),
+        '@type' => match ($pageKey) {
+            'about' => 'AboutPage',
+            'contact' => 'ContactPage',
+            'gallery' => 'ImageGallery',
+            default => 'WebPage',
+        },
         '@id' => $seo['canonical'] . '#webpage',
         'url' => $seo['canonical'],
         'name' => $seo['title'],
@@ -252,7 +264,7 @@ function buildJsonLdSchemas(
             'description' => $site['doctor']['qualifications'] . '. ' . $site['doctor']['experience'] . '.',
             'image' => $site['url'] . $site['doctor']['photo'],
             'url' => $seo['canonical'],
-            'sameAs' => [$site['doctor']['profile']],
+            'sameAs' => array_values(array_filter([$site['doctor']['profile'], $site['social']['instagram'] ?? ''])),
             'worksFor' => ['@id' => $clinicId],
             'medicalSpecialty' => 'ReproductiveMedicine',
         ];

@@ -9,15 +9,15 @@
         <div class="moments-strip">
             <?php
             $moments = [
-                ['moment-1', 'Fertility specialist holding newborn twins in the clinic', 'Twin Joy'],
-                ['moment-2', 'Specialist cradling swaddled newborns at the fertility centre', 'New Beginnings'],
-                ['moment-3', 'Clinician smiling with a newborn baby in the consultation room', 'Personal Care'],
-                ['moment-4', 'Happy parents and doctor celebrating their newborn at the clinic', 'Family Care'],
-                ['moment-5', 'Doctor and mother holding her newborn baby in the clinic office', 'Parenthood'],
+                ['real-delhi-reception', 'Jeevan Pluro reception desk in Paschim Vihar, New Delhi', 'Delhi Reception'],
+                ['real-delhi-consultation', 'Specialist consultation with patients at Jeevan Pluro', 'Consultation'],
+                ['real-rohtak-lab', 'Embryology laboratory incubator at Jeevan Pluro Rohtak', 'IVF Lab'],
+                ['real-delhi-team', 'Jeevan Pluro clinical and nursing care team', 'Our Team'],
+                ['real-rohtak-reception', 'Jeevan Pluro Fertility & IVF reception in Rohtak', 'Rohtak Centre'],
             ];
             foreach ($moments as [$img, $alt, $tag]): ?>
                 <figure class="moment-card">
-                    <img src="assets/images/<?= h($img) ?>.webp" alt="<?= h($alt) ?>" width="600" height="800" loading="lazy">
+                    <img src="assets/images/<?= h($img) ?>.webp" alt="<?= h($alt) ?>" width="600" height="800" loading="lazy" decoding="async">
                     <figcaption><?= h($tag) ?></figcaption>
                 </figure>
             <?php endforeach; ?>

@@ -10,7 +10,7 @@
                         <a href="centres.php">All Haryana Centres</a>
                     </div>
                     <div class="spotlight-photo">
-                        <img src="assets/images/waiting-room.webp" alt="Jeevan Pluro clinic reception and waiting lounge" width="720" height="540" loading="lazy">
+                        <img src="assets/images/real-delhi-lounge.webp" alt="Jeevan Pluro clinic reception and patient waiting lounge" width="1200" height="800" loading="lazy" decoding="async">
                     </div>
                 </div>
                 <div class="spotlight-copy">

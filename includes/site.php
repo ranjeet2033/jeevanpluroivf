@@ -12,6 +12,10 @@ return [
         'ga4_id' => getenv('JEEVAN_GA4_ID') ?: '',
         'gtm_id' => getenv('JEEVAN_GTM_ID') ?: '',
     ],
+    'social' => [
+        'instagram' => 'https://www.instagram.com/your_fertiltydoc_/',
+        'instagram_handle' => '@your_fertiltydoc_',
+    ],
     'doctor' => [
         'name' => 'Dr. Priya Dahiya',
         'role' => 'Senior Infertility & IVF Specialist',

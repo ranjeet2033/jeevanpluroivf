@@ -1,21 +1,51 @@
 <?php defined('JEEVAN_SITE') || exit; ?>
+<?php
+$realGallery = require dirname(__DIR__) . '/real-gallery.php';
+$captions = [
+    'real-delhi-reception.webp' => 'Delhi Reception · Paschim Vihar',
+    'real-delhi-lounge.webp' => 'Waiting Lounge · Paschim Vihar',
+    'real-delhi-frontdesk.webp' => 'Reception & Patient Support Desk',
+    'real-delhi-consultation.webp' => 'Private Specialist Consultation Room',
+    'real-delhi-ultrasound.webp' => 'Ultrasound & Cycle Monitoring Suite',
+    'real-delhi-procedure.webp' => 'Sterile Procedure Suite · Delhi',
+    'real-delhi-team.webp' => 'Jeevan Pluro Clinical Team · Delhi',
+    'real-delhi-recovery.webp' => 'Patient Recovery Ward · Delhi',
+    'real-delhi-familywall.webp' => 'Patient Family & Gratitude Wall',
+    'real-rohtak-exterior.webp' => 'Rohtak Centre Exterior · Delhi Bypass Road',
+    'real-rohtak-reception.webp' => 'Rohtak Reception Desk',
+    'real-rohtak-specialist.webp' => 'Clinical Specialist · Rohtak',
+    'real-rohtak-lab.webp' => 'Embryology Lab & Incubator · Rohtak',
+    'real-rohtak-ot.webp' => 'OT & Ultrasound Suite · Rohtak',
+    'real-rohtak-pharmacy.webp' => 'In-House Pharmacy · Rohtak',
+];
+?>
 <section class="section directory-section">
     <div class="wrap">
         <div class="section-heading centered-heading">
-            <p class="eyebrow banner-pill">Jeevan Pluro Gallery</p>
-            <h2>Clinic spaces, care moments &amp; specialist</h2>
-            <p>Visuals from our clinic consultations, embryology laboratory, and patient care journey.</p>
+            <p class="eyebrow banner-pill">Delhi Centre · Paschim Vihar</p>
+            <h2>Paschim Vihar Clinic &amp; Care Team (<?= count($realGallery['delhi']) + 1 ?> Photos)</h2>
+            <p>Real photographs from our Paschim Vihar, New Delhi fertility centre, consultation rooms, ultrasound suite, and clinical team.</p>
         </div>
         <div class="gallery-grid">
             <figure><img src="<?= h($doctor['photo']) ?>" alt="<?= h($doctor['name']) ?>" width="882" height="874"><figcaption><?= h($doctor['name']) ?> · Lead Specialist</figcaption></figure>
-            <figure><img src="assets/images/moment-1.webp" alt="Fertility specialist holding newborn twins" width="600" height="800" loading="lazy"><figcaption>Twin Joy · Clinic Moment</figcaption></figure>
-            <figure><img src="assets/images/moment-4.webp" alt="Happy parents with doctor and newborn" width="600" height="800" loading="lazy"><figcaption>Family Care · Parenthood</figcaption></figure>
-            <figure><img src="assets/images/parenthood.webp" alt="Two parents holding a newborn" width="1200" height="1200" loading="lazy"><figcaption>Parenthood Care</figcaption></figure>
-            <figure><img src="assets/images/consultation.webp" alt="A couple in conversation with a clinician" width="1440" height="960" loading="lazy"><figcaption>Fertility Consultation</figcaption></figure>
-            <figure><img src="assets/images/embryology.webp" alt="An embryology professional at a microscope" width="1440" height="960" loading="lazy"><figcaption>Embryology Laboratory</figcaption></figure>
-            <figure><img src="assets/images/waiting-room.webp" alt="A clinic waiting area with soft chairs and natural light" width="1440" height="960" loading="lazy"><figcaption>Clinic Reception &amp; Lounge</figcaption></figure>
-            <figure><img src="assets/images/banner-slide-2.webp" alt="Specialist discussing care plan with couple" width="1440" height="810" loading="lazy"><figcaption>Personalised Planning</figcaption></figure>
-            <figure><img src="assets/images/banner-slide-3.webp" alt="Modern ultrasound and embryology suite" width="1440" height="810" loading="lazy"><figcaption>Ultrasound &amp; Monitoring Suite</figcaption></figure>
+            <?php foreach ($realGallery['delhi'] as $idx => $file):
+                $cap = $captions[$file] ?? ('Paschim Vihar Fertility Centre · Photo ' . ($idx + 1));
+            ?>
+                <figure><img src="assets/images/<?= h($file) ?>" alt="<?= h($cap) ?>" width="1080" height="720" loading="lazy" decoding="async"><figcaption><?= h($cap) ?></figcaption></figure>
+            <?php endforeach; ?>
+        </div>
+
+        <div class="section-heading centered-heading gallery-section-gap">
+            <p class="eyebrow banner-pill">Rohtak Centre · Tilak Nagar</p>
+            <h2>Rohtak Clinic, Lab &amp; Facilities (<?= count($realGallery['rohtak']) ?> Photos)</h2>
+            <p>Real photographs from our Tilak Nagar, Rohtak fertility centre, embryology incubator, pharmacy, and OT suite.</p>
+        </div>
+        <div class="gallery-grid">
+            <?php foreach ($realGallery['rohtak'] as $idx => $file):
+                $cap = $captions[$file] ?? ('Rohtak Fertility Centre · Photo ' . ($idx + 1));
+            ?>
+                <figure><img src="assets/images/<?= h($file) ?>" alt="<?= h($cap) ?>" width="1080" height="720" loading="lazy" decoding="async"><figcaption><?= h($cap) ?></figcaption></figure>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>

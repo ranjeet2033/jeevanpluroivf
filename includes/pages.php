@@ -4,7 +4,7 @@ declare(strict_types=1);
 $content = require __DIR__ . '/library.php';
 
 $pages = [
-    'home' => ['Home', 'Personalised fertility care in Delhi and Haryana.', '', ['hero', 'home-highlights', 'home-conditions', 'doctor', 'treatments', 'home-care', 'home-gallery', 'home-reviews', 'centres', 'booking', 'home-resources', 'faq']],
+    'home' => ['Home', 'Personalised fertility care in Delhi and Haryana.', '', ['hero', 'home-highlights', 'home-conditions', 'doctor', 'treatments', 'home-care', 'home-gallery', 'home-gallery-strip', 'home-reviews', 'centres', 'booking', 'home-resources', 'faq']],
     'about' => ['About Jeevan Pluro', 'Get to know the clinic, our locations and what a first visit can cover.', 'Our Clinic', ['about']],
     'doctor' => ['Dr. Priya Dahiya', 'Senior Infertility & IVF Specialist in Delhi and Rohtak.', 'Our Specialist', ['doctor-notes']],
     'treatments' => ['Fertility Treatments', 'Explore the treatments and procedures you can discuss with your specialist.', 'Treatments & Services', ['treatments']],

@@ -34,6 +34,37 @@
                     <li><?= icon('check', 16) ?><span>Photo ID and your preferred questions for <?= h($doctor['name']) ?></span></li>
                 </ul>
             </section>
+            <?php if ($slot === 'delhi' || $slot === 'rohtak'):
+                $centrePhotos = $slot === 'delhi'
+                    ? [
+                        ['real-delhi-reception', 'Paschim Vihar Reception Desk'],
+                        ['real-delhi-lounge', 'Waiting Lounge & Patient Wall'],
+                        ['real-delhi-consultation', 'Specialist Consultation Room'],
+                        ['real-delhi-ultrasound', 'Ultrasound Suite'],
+                        ['real-delhi-procedure', 'Procedure Room'],
+                        ['real-delhi-team', 'Paschim Vihar Clinical Team'],
+                    ]
+                    : [
+                        ['real-rohtak-exterior', 'Rohtak Centre Exterior'],
+                        ['real-rohtak-reception', 'Rohtak Reception Desk'],
+                        ['real-rohtak-lab', 'Embryology Lab & Incubator'],
+                        ['real-rohtak-ot', 'OT & Ultrasound Suite'],
+                        ['real-rohtak-pharmacy', 'In-House Pharmacy'],
+                        ['real-rohtak-specialist', 'Clinical Specialist · Rohtak'],
+                    ];
+            ?>
+                <section class="guide-related" aria-label="<?= h($centre['name']) ?> clinic photos">
+                    <div class="guide-related-head">
+                        <h2>Inside our <?= h($centre['name']) ?> centre</h2>
+                        <a class="text-link" href="gallery.php">Full Clinic Gallery <?= icon('arrow', 16) ?></a>
+                    </div>
+                    <div class="gallery-grid">
+                        <?php foreach ($centrePhotos as [$cImg, $cCap]): ?>
+                            <figure><img src="assets/images/<?= h($cImg) ?>.webp" alt="<?= h($cCap) ?>" width="1200" height="800" loading="lazy" decoding="async"><figcaption><?= h($cCap) ?></figcaption></figure>
+                        <?php endforeach; ?>
+                    </div>
+                </section>
+            <?php endif; ?>
         </article>
         <aside class="detail-panel" lang="en-IN">
             <div class="panel-doctor">

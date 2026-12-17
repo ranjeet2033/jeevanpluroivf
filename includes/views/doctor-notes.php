@@ -25,6 +25,9 @@
                 <div class="inline-links">
                     <a class="button button-primary" href="booking.php">Book a Consultation <?= icon('arrow', 17) ?></a>
                     <a class="button button-outline" href="<?= h($doctor['profile']) ?>" rel="external">View Pluro Profile <?= icon('out', 16) ?></a>
+                    <?php if (!empty($site['social']['instagram'])): ?>
+                        <a class="button button-outline" href="<?= h($site['social']['instagram']) ?>" rel="external noopener noreferrer"><?= icon('instagram', 16) ?> Instagram</a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

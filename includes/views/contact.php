@@ -20,7 +20,12 @@
             <?php endforeach; ?>
         </div>
         <div class="about-services-cta">
-            <a class="button button-outline" href="doctor.php">Meet <?= h($doctor['name']) ?> <?= icon('arrow', 17) ?></a>
+            <div class="inline-links">
+                <a class="button button-outline" href="doctor.php">Meet <?= h($doctor['name']) ?> <?= icon('arrow', 17) ?></a>
+                <?php if (!empty($site['social']['instagram'])): ?>
+                    <a class="button button-outline" href="<?= h($site['social']['instagram']) ?>" rel="external noopener noreferrer"><?= icon('instagram', 16) ?> Follow <?= h($site['social']['instagram_handle']) ?></a>
+                <?php endif; ?>
+            </div>
         </div>
     </div>
 </section>

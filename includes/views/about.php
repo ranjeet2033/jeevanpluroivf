@@ -14,7 +14,7 @@
             </div>
         </div>
         <figure class="feature-photo about-feature-photo">
-            <img src="assets/images/clinic-visit.webp" alt="Fertility consultation at Jeevan Pluro" width="1440" height="960" loading="lazy">
+            <img src="assets/images/real-delhi-consultation.webp" alt="Fertility consultation at Jeevan Pluro Paschim Vihar" width="1200" height="800" loading="lazy" decoding="async">
         </figure>
     </div>
 </section>
@@ -90,7 +90,7 @@
 <section class="section about-centres-band">
     <div class="wrap feature-layout about-visit">
         <figure class="feature-photo about-feature-photo">
-            <img src="assets/images/waiting-room.webp" alt="Jeevan Pluro clinic reception and waiting area" width="1440" height="960" loading="lazy">
+            <img src="assets/images/real-delhi-lounge.webp" alt="Jeevan Pluro clinic reception and waiting lounge" width="1200" height="800" loading="lazy" decoding="async">
         </figure>
         <div class="reading-content">
             <p class="eyebrow banner-pill">Plan a Visit</p>

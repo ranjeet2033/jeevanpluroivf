@@ -14,7 +14,7 @@
                         <p class="eyebrow">Appointments</p>
                         <h2 id="booking-heading">Let’s talk about <em>your next step.</em></h2>
                         <p>Choose a centre and a preferred date. Reception will call to confirm availability.</p>
-                        <img src="assets/images/consultation.webp" alt="An illustrative fertility consultation" width="1440" height="960" loading="lazy">
+                        <img src="assets/images/real-delhi-consultation.webp" alt="Fertility consultation at Jeevan Pluro" width="1200" height="800" loading="lazy" decoding="async">
                     </div>
                 <?php endif; ?>
                 <div class="form-panel">
