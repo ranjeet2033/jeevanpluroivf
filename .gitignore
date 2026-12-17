@@ -1,0 +1,7 @@
+# Skip raw uncompressed source photos (site uses compressed assets/images/*.webp)
+assets/images/real-images/
+
+# OS & private booking files
+.DS_Store
+Thumbs.db
+JP-*.json
