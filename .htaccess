@@ -4,9 +4,10 @@ ErrorDocument 404 /missing.php
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Block direct access to private includes or JSON files
+    # Block direct access to private includes, git, JSON, or internal docs/CSVs
     RewriteRule ^includes/ - [F,L]
-    RewriteRule \.json$ - [F,L]
+    RewriteRule ^\.git - [F,L]
+    RewriteRule \.(json|md|csv)$ - [F,L]
 
     # Production HTTPS & non-www canonical redirect (skipped on localhost/127.0.0.1)
     RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]

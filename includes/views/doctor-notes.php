@@ -32,6 +32,29 @@
             </div>
         </div>
 
+        <?php foreach ($associateDoctors as $docSlug => $assoc): ?>
+            <div class="about-doctor-card associate-profile-card" id="<?= h($docSlug) ?>">
+                <div class="about-doctor-media">
+                    <img src="<?= h($assoc['photo']) ?>" alt="<?= h($assoc['name']) ?>" width="440" height="586" loading="lazy" decoding="async">
+                </div>
+                <div class="about-doctor-copy">
+                    <p class="eyebrow banner-pill">Fertility &amp; Gynaecology Specialist</p>
+                    <h2><?= h($assoc['name']) ?></h2>
+                    <p class="about-doctor-role"><?= h($assoc['role']) ?></p>
+                    <p class="doctor-creds"><strong>Qualifications:</strong> <?= h($assoc['qualifications']) ?></p>
+                    <div class="about-pillars">
+                        <?php foreach ($assoc['experience_items'] as $exp): ?>
+                            <div class="about-pillar-item"><?= icon('check', 18) ?><div><strong>Clinical Experience</strong><span><?= h($exp) ?></span></div></div>
+                        <?php endforeach; ?>
+                    </div>
+                    <p class="doctor-reg-note"><small><?= h($assoc['registration_status']) ?>.</small></p>
+                    <div class="inline-links">
+                        <a class="button button-primary" href="booking.php">Book a Consultation <?= icon('arrow', 17) ?></a>
+                    </div>
+                </div>
+            </div>
+        <?php endforeach; ?>
+
         <section class="profile-areas" id="areas-of-care" aria-labelledby="profile-areas-heading">
             <div class="section-heading centered-heading">
                 <p class="eyebrow banner-pill">Areas of Care</p>

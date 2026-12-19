@@ -25,6 +25,35 @@
                 </div>
             </div>
         </div>
+        <div class="associate-specialists-grid">
+            <?php foreach ($associateDoctors as $docSlug => $assoc): ?>
+                <div class="associate-specialist-card">
+                    <div class="associate-portrait">
+                        <img src="<?= h($assoc['photo']) ?>" alt="<?= h($assoc['name']) ?>" width="440" height="586" loading="lazy" decoding="async">
+                    </div>
+                    <div class="associate-bio">
+                        <div class="specialist-header-row">
+                            <div>
+                                <p class="eyebrow">Fertility &amp; Gynaecology Specialist</p>
+                                <h3><?= h($assoc['name']) ?></h3>
+                                <p class="specialist-role"><?= h($assoc['role']) ?></p>
+                            </div>
+                            <span class="specialist-badge">Delhi &amp; Rohtak</span>
+                        </div>
+                        <p class="associate-creds"><strong>Qualifications:</strong> <?= h($assoc['qualifications']) ?></p>
+                        <ul class="associate-exp-list">
+                            <?php foreach ($assoc['experience_items'] as $exp): ?>
+                                <li><?= icon('check', 16) ?><span><?= h($exp) ?></span></li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <div class="specialist-actions">
+                            <a class="button button-primary" href="#booking">Book Consultation <?= icon('arrow', 18) ?></a>
+                            <a class="text-link" href="doctor.php#<?= h($docSlug) ?>">View Specialist Details <?= icon('arrow', 16) ?></a>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
         <div class="specialist-checks">
             <div><?= icon('check', 18) ?><span>Personalised fertility assessment &amp; report review</span></div>
             <div><?= icon('check', 18) ?><span>Evidence-based IVF, IUI &amp; ICSI guidance</span></div>

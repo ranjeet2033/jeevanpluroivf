@@ -19,6 +19,7 @@ $home = $pageKey === 'home';
 $delhi = $site['centres']['delhi'];
 $rohtak = $site['centres']['rohtak'];
 $doctor = $site['doctor'];
+$associateDoctors = $site['associate_doctors'];
 $bookableCentres = array_filter($site['centres'], static fn(array $centre): bool => $centre['open']);
 
 if ($home && PHP_SAPI !== 'cli' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {

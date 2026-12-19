@@ -268,6 +268,18 @@ function buildJsonLdSchemas(
             'worksFor' => ['@id' => $clinicId],
             'medicalSpecialty' => 'ReproductiveMedicine',
         ];
+        foreach ($site['associate_doctors'] ?? [] as $docSlug => $assoc) {
+            $graph[] = [
+                '@type' => 'Physician',
+                'name' => $assoc['name'],
+                'jobTitle' => $assoc['role'],
+                'description' => $assoc['qualifications'] . '. ' . $assoc['experience'] . '.',
+                'image' => $site['url'] . $assoc['photo'],
+                'url' => $seo['canonical'] . '#' . $docSlug,
+                'worksFor' => ['@id' => $clinicId],
+                'medicalSpecialty' => 'ReproductiveMedicine',
+            ];
+        }
     } elseif ($slot === 'treatments') {
         $graph[] = [
             '@type' => 'MedicalProcedure',
