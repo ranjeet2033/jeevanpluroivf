@@ -388,8 +388,8 @@
     .home-hero-copy h1 { font-size: clamp(2.55rem, 9.6vw, 4.1rem); }
     .home-hero-image img { aspect-ratio: 1.58; object-position: 62% 48%; }
     .home-hero-image img, .home-hero-image::before { border-radius: 18px 18px 51px 18px; }
-    .page-banner { padding: 0 0 26px; }
-    .page-banner.has-photo .page-banner-layout, .article-stage .reading-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .page-banner { padding: 0 0 24px; }
+    .page-banner.has-photo .page-banner-layout, .article-stage .reading-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .page-banner-photo {
         order: -1;
         width: calc(100% + 42px);
@@ -400,16 +400,21 @@
         width: 100%;
         height: auto;
         aspect-ratio: 4 / 3;
-        max-height: 290px;
+        max-height: 280px;
         object-fit: cover;
         object-position: 50% 30%;
         border-radius: 0;
         border: 0;
         box-shadow: none;
     }
-    .page-banner h1 { font-size: clamp(1.7rem, 6.2vw, 2.25rem); margin: 10px 0 8px; }
-    .page-banner .breadcrumbs { margin-bottom: 10px; font-size: .76rem; }
+    .page-banner h1 { font-size: clamp(1.65rem, 6vw, 2.2rem); margin: 8px 0 8px; }
+    .page-banner .breadcrumbs { margin-bottom: 10px; font-size: .75rem; }
     .page-banner-copy { padding: 0; }
+    .page-banner .page-intro { font-size: .94rem; line-height: 1.52; }
+    .editorial-card-body { padding: 16px; }
+    .editorial-card-body h2, .editorial-card-body h3 { font-size: 1.1rem; }
+    .detail-panel { padding: 20px 16px; border-radius: 16px; }
+    .editorial-review-box { padding: 16px; font-size: .83rem; }
     .page-banner .inline-links { display: grid; grid-template-columns: 1fr; margin-top: 16px; gap: 10px; }
     .page-banner .inline-links .button { width: 100%; min-height: 46px; padding: 10px 16px; border-radius: 12px; font-size: .88rem; }
     .home-mobile-slider-wrap { display: block; width: 100%; margin: 0 0 16px; }

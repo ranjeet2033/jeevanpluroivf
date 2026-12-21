@@ -16,7 +16,7 @@
                 <div class="spotlight-copy">
                     <p class="eyebrow">Clinic Locations</p>
                     <h2 id="centres-heading">A dedicated fertility centre <em>near you.</em></h2>
-                    <p>Visit Jeevan Pluro in New Delhi’s Paschim Vihar or Tilak Nagar in Rohtak for private consultations, ultrasound monitoring and fertility care. Upcoming centres in Sonipat, Jind and Bhiwani are also listed in our directory.</p>
+                    <p>Visit Jeevan Pluro across our 5 fertility centres in New Delhi (Paschim Vihar) and Haryana (Rohtak, Sonipat, Jind and Bhiwani) for private consultations, ultrasound monitoring and fertility care.</p>
                     <div class="spotlight-checklist">
                         <div><?= icon('check', 16) ?><span>Ground-floor accessible clinics</span></div>
                         <div><?= icon('check', 16) ?><span>Direct phone confirmation</span></div>

@@ -2,7 +2,9 @@
 <div class="dark-cta-strip">
     <div class="wrap dark-cta-inner">
         <div class="dark-cta-info">
-            <?php foreach ($bookableCentres as $centre): ?>
+            <?php foreach (['delhi', 'rohtak', 'bhiwani'] as $cKey):
+                $centre = $site['centres'][$cKey];
+            ?>
                 <a class="dark-cta-card" href="<?= h(telephone($centre['phone'])) ?>">
                     <span class="cta-phone-badge"><?= icon('phone', 17) ?></span>
                     <span>

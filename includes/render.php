@@ -53,17 +53,14 @@ $bannerMedia = $media[$pageKey] ?? null;
 $urgentGuide = in_array($pageKey, ['ectopic-pregnancy', 'early-pregnancy-symptoms'], true);
 $visibleTreatments = $site['treatments'];
 $visibleCentres = $home ? $bookableCentres : $site['centres'];
-$nav = ['home' => 'Home', 'about' => 'About Us', 'fertility-conditions' => 'Infertility Causes?', 'treatments' => 'Fertility Treatments', 'doctor-advice' => 'More', 'blog' => 'Health Tips Blogs', 'contact' => 'Contact us'];
+$nav = ['home' => 'Home', 'about' => 'About Us', 'fertility-conditions' => 'Infertility Causes?', 'treatments' => 'Fertility Treatments', 'centres' => 'Our Centres', 'doctor-advice' => 'More', 'blog' => 'Health Tips Blogs', 'contact' => 'Contact us'];
 $navMenu = [
     'home' => ['label' => 'Home'],
     'about' => [
         'label' => 'About Us',
         'children' => [
             'about' => ['label' => 'About Jeevan Pluro'],
-            'doctor' => ['label' => 'Dr. Priya Dahiya'],
-            'centres' => ['label' => 'Our Centres'],
-            'delhi-centre' => ['label' => 'Delhi Centre (Paschim Vihar)'],
-            'rohtak-centre' => ['label' => 'Rohtak Centre (Tilak Nagar)'],
+            'doctor' => ['label' => 'Our Specialists'],
             'gallery' => ['label' => 'Clinic Gallery'],
         ],
     ],
@@ -108,6 +105,7 @@ $navMenu = [
             'ultrasound' => ['label' => 'Obstetric Ultrasound'],
         ],
     ],
+    'centres' => ['label' => 'Our Centres'],
     'doctor-advice' => [
         'label' => 'More',
         'children' => [
@@ -115,7 +113,6 @@ $navMenu = [
             'second-opinion' => ['label' => 'IVF Second Opinion'],
             'patient-stories' => ['label' => 'Patient Stories & Reviews'],
             'faqs' => ['label' => 'FAQs'],
-            'centres' => ['label' => 'All Fertility Centres'],
         ],
     ],
     'blog' => ['label' => 'Health Tips Blogs'],
