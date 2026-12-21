@@ -20,7 +20,8 @@
                 <p>Dr. Priya Dahiya sees patients at Jeevan Pluro in Paschim Vihar (Delhi) and Rohtak (Haryana). Every consultation gives you unhurried space to ask questions, review previous reports and understand the options suited to your circumstances.</p>
                 <p>Whether you are exploring initial fertility testing, considering IUI or IVF, or seeking a second opinion on an earlier cycle, you receive clear, evidence-based guidance.</p>
                 <div class="specialist-actions">
-                    <a class="button button-primary" href="#booking">Request a Consultation <?= icon('arrow', 18) ?></a>
+                    <?php $waPriya = 'https://wa.me/' . preg_replace('/\D+/', '', $delhi['phone']) . '?text=' . rawurlencode('Hello Jeevan Pluro, I would like to book a consultation with ' . $doctor['name'] . '.'); ?>
+                    <a class="button button-whatsapp" href="<?= h($waPriya) ?>" rel="external noopener noreferrer"><?= icon('whatsapp', 18) ?> Book on WhatsApp <?= icon('arrow', 17) ?></a>
                     <a class="text-link" href="doctor.php">View Full Profile <?= icon('arrow', 16) ?></a>
                 </div>
             </div>
@@ -47,7 +48,8 @@
                             <?php endforeach; ?>
                         </ul>
                         <div class="specialist-actions">
-                            <a class="button button-primary" href="#booking">Book Consultation <?= icon('arrow', 18) ?></a>
+                            <?php $waDoc = 'https://wa.me/' . preg_replace('/\D+/', '', $delhi['phone']) . '?text=' . rawurlencode('Hello Jeevan Pluro, I would like to book a consultation with ' . $assoc['name'] . '.'); ?>
+                            <a class="button button-whatsapp" href="<?= h($waDoc) ?>" rel="external noopener noreferrer"><?= icon('whatsapp', 18) ?> Book on WhatsApp <?= icon('arrow', 17) ?></a>
                             <a class="text-link" href="doctor.php#<?= h($docSlug) ?>">View Specialist Details <?= icon('arrow', 16) ?></a>
                         </div>
                     </div>

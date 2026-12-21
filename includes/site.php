@@ -53,9 +53,9 @@ return [
     'centres' => [
         'delhi' => ['name' => 'Delhi', 'area' => 'Paschim Vihar', 'region' => 'New Delhi', 'address' => 'Ground Floor, 6, Avtar Enclave, Paschim Vihar, New Delhi 110063', 'phone' => '+91 89290 50782', 'map' => 'https://maps.app.goo.gl/1vFqNqd4k3cg4YkZ7', 'open' => true],
         'rohtak' => ['name' => 'Rohtak', 'area' => 'Tilak Nagar', 'region' => 'Haryana', 'address' => 'Ground Floor, 344/29, Delhi Bypass Road, next to Bharat Petrol Pump, Tilak Nagar, Rohtak 124001', 'phone' => '+91 89290 50783', 'map' => 'https://maps.app.goo.gl/uCSTYKPUdomewrEY8', 'open' => true],
-        'sonipat' => ['name' => 'Sonipat', 'area' => 'Sector 14', 'region' => 'Haryana', 'address' => 'Sector 14 Main Market Road, near Atlas Chowk, Sonipat 131001', 'phone' => '', 'map' => '', 'open' => false],
+        'sonipat' => ['name' => 'Sonipat', 'area' => 'Jeevan Vihar', 'region' => 'Haryana', 'address' => 'Ayushman Diagnostics, Main Murthal Road, Opposite Utsav Grand Palace, Near Agrasen Chowk, Jeevan Vihar, Sonipat, Haryana 131001', 'phone' => '', 'map' => 'https://maps.google.com/?q=Ayushman+Diagnostics+Main+Murthal+Road+Jeevan+Vihar+Sonipat+131001', 'open' => false],
         'jind' => ['name' => 'Jind', 'area' => 'Safidon Road', 'region' => 'Haryana', 'address' => 'Safidon Road, opposite District Civil Hospital, Jind 126102', 'phone' => '', 'map' => '', 'open' => false],
-        'bhiwani' => ['name' => 'Bhiwani', 'area' => 'Circular Road', 'region' => 'Haryana', 'address' => 'Circular Road, near Ghanta Ghar Chowk, Bhiwani 127021', 'phone' => '', 'map' => '', 'open' => false],
+        'bhiwani' => ['name' => 'Bhiwani', 'area' => 'Rohtak Road', 'region' => 'Haryana', 'doctor' => 'Dr. Mahesh Kumar', 'address' => 'Dr. Mahesh Kumar, Building No. 874, Rohtak Road, near ICS Coaching Centre, Bhiwani, Haryana 127021', 'phone' => '+91 90177 71779', 'map' => 'https://maps.google.com/?q=Building+874+Rohtak+Road+near+ICS+coaching+centre+Bhiwani+127021', 'open' => true],
     ],
     'treatments' => [
         'ivf' => ['name' => 'IVF', 'icon' => 'flask', 'detail' => 'In vitro fertilisation combines eggs and sperm in a lab. A clinician can explain when IVF may be an option.'],

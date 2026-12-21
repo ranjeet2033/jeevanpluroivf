@@ -48,7 +48,8 @@
                 </div>
             </div>
             <div class="hero-actions">
-                <a class="button button-primary" href="#booking">Book a Consultation <?= icon('arrow', 18) ?></a>
+                <?php $waHeroUrl = 'https://wa.me/' . preg_replace('/\D+/', '', $delhi['phone']) . '?text=' . rawurlencode('Hello Jeevan Pluro Fertility & IVF, I would like to book a consultation.'); ?>
+                <a class="button button-whatsapp" href="<?= h($waHeroUrl) ?>" rel="external noopener noreferrer"><?= icon('whatsapp', 18) ?> Book on WhatsApp <?= icon('arrow', 17) ?></a>
                 <a class="button button-outline" href="<?= h(telephone($delhi['phone'])) ?>"><?= icon('phone', 17) ?> Call <?= h($delhi['phone']) ?></a>
             </div>
             <a class="hero-doctor-link" href="doctor.php">
@@ -71,16 +72,13 @@
                     <input type="hidden" name="treatment" value="initial">
                     <input type="hidden" name="date" value="<?= h($today) ?>">
                     <div class="trap" aria-hidden="true"><label for="hero-website">Website</label><input id="hero-website" name="website" tabindex="-1" autocomplete="off"></div>
-                    <?php if (!$bookingAvailable): ?>
-                        <p class="form-message">Online requests are currently unavailable. Please call Delhi or Rohtak reception.</p>
-                    <?php endif; ?>
-                    <fieldset <?= $bookingAvailable ? '' : 'disabled' ?>>
+                    <fieldset>
                         <div class="hero-form-field">
                             <label for="hero-centre">Preferred Centre</label>
                             <select id="hero-centre" name="centre" required>
                                 <option value="">Choose Delhi or Rohtak</option>
                                 <?php foreach ($bookableCentres as $slug => $centre): ?>
-                                    <option value="<?= h($slug) ?>"><?= h($centre['name'] . ' · ' . $centre['area']) ?></option>
+                                    <option value="<?= h($slug) ?>" data-wa="<?= h(preg_replace('/\D+/', '', $centre['phone'])) ?>"><?= h($centre['name'] . ' · ' . $centre['area']) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -94,9 +92,9 @@
                         </div>
                         <label class="hero-consent">
                             <input type="checkbox" name="consent" value="yes" required>
-                            <span>I agree to be contacted by reception about my consultation.</span>
+                            <span>I agree to send my consultation enquiry on WhatsApp.</span>
                         </label>
-                        <button class="button button-dark hero-submit" type="submit">Request a Call Back <?= icon('arrow', 17) ?></button>
+                        <button class="button button-dark hero-submit" type="submit"><?= icon('chat', 17) ?> Book on WhatsApp <?= icon('arrow', 17) ?></button>
                     </fieldset>
                 </form>
             </div>

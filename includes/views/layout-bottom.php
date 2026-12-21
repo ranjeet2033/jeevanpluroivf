@@ -16,9 +16,10 @@
     </div>
 </footer>
 <?php if (!$urgentGuide && $pageKey !== 'missing'): ?>
+    <?php $waQuickUrl = 'https://wa.me/' . preg_replace('/\D+/', '', $delhi['phone']) . '?text=' . rawurlencode('Hello Jeevan Pluro Fertility & IVF, I would like to book a consultation.'); ?>
     <nav class="home-mobile-actions" aria-label="Quick appointment actions" lang="en-IN">
         <a href="<?= h(telephone($delhi['phone'])) ?>" aria-label="Call Delhi reception"><?= icon('phone', 18) ?> Call Reception</a>
-        <a href="<?= in_array($pageKey, ['home', 'contact', 'booking'], true) ? '#booking' : 'booking.php' ?>"><?= icon('calendar', 18) ?> Book a Visit</a>
+        <a href="<?= h($waQuickUrl) ?>" rel="external noopener noreferrer" aria-label="Book consultation on WhatsApp"><?= icon('whatsapp', 18) ?> WhatsApp</a>
     </nav>
 <?php endif; ?>
 </body>

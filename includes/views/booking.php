@@ -20,22 +20,24 @@
                 <div class="form-panel">
                     <h3>Request a consultation</h3>
                     <?php if ($success): ?>
-                        <div class="form-message success" role="status" tabindex="-1"><?= icon('check', 22) ?><div><strong>Request received</strong><p>Reference <?= h($success) ?>. Reception will call to confirm your appointment.</p></div></div>
+                        <div class="form-message success" role="status" tabindex="-1">
+                            <?= icon('check', 22) ?>
+                            <div>
+                                <strong>Enquiry ready for WhatsApp</strong>
+                                <p>Reference <?= h($success) ?>. Click below if WhatsApp did not open automatically.</p>
+                            </div>
+                        </div>
+                        <?php if ($waUrl): ?>
+                            <a class="button button-primary submit wa-success-btn" href="<?= h($waUrl) ?>" rel="external noopener noreferrer"><?= icon('chat', 18) ?> Open WhatsApp Enquiry <?= icon('out', 16) ?></a>
+                        <?php endif; ?>
                         <a class="text-link" href="booking.php#booking">Make another request <?= icon('arrow', 17) ?></a>
                     <?php else: ?>
                         <?php if ($errors): ?>
                             <div class="form-message error" role="alert" tabindex="-1"><?= h($errors['general'] ?? 'Please check the highlighted fields and try again.') ?></div>
                         <?php endif; ?>
-                        <?php if (!$bookingAvailable): ?>
-                            <p class="form-message">Online requests are currently unavailable. Please call your preferred centre.</p>
-                            <div class="form-call-links">
-                                <a class="text-link" href="<?= h(telephone($delhi['phone'])) ?>"><?= icon('phone', 16) ?> Delhi reception</a>
-                                <a class="text-link" href="<?= h(telephone($rohtak['phone'])) ?>"><?= icon('phone', 16) ?> Rohtak reception</a>
-                            </div>
-                        <?php endif; ?>
                         <form method="post" action="booking.php#booking" id="consultation-form">
                             <input type="hidden" name="token" value="<?= h($token) ?>">
-                            <fieldset <?= $bookingAvailable ? '' : 'disabled' ?>>
+                            <fieldset>
                                 <legend class="sr-only">Consultation details</legend>
                                 <div class="form-grid">
                                     <div class="form-field">
@@ -43,7 +45,7 @@
                                         <select id="booking-centre" name="centre" required<?= isset($errors['centre']) ? ' aria-invalid="true" aria-describedby="centre-error"' : '' ?>>
                                             <option value="">Select a centre</option>
                                             <?php foreach ($bookableCentres as $key => $centre): ?>
-                                                <option value="<?= h($key) ?>" <?= $form['centre'] === $key ? 'selected' : '' ?>><?= h($centre['name'] . ' (' . $centre['area'] . ')') ?></option>
+                                                <option value="<?= h($key) ?>" data-wa="<?= h(preg_replace('/\D+/', '', $centre['phone'])) ?>" <?= $form['centre'] === $key ? 'selected' : '' ?>><?= h($centre['name'] . ' (' . $centre['area'] . ')') ?></option>
                                             <?php endforeach; ?>
                                         </select>
                                         <?php if (isset($errors['centre'])): ?><small class="field-error" id="centre-error"><?= h($errors['centre']) ?></small><?php endif; ?>
@@ -77,7 +79,7 @@
                                 <div class="trap" aria-hidden="true"><label for="booking-website">Website</label><input id="booking-website" name="website" tabindex="-1" autocomplete="off"></div>
                                 <label class="consent"><input type="checkbox" name="consent" value="yes" required <?= $consented ? 'checked' : '' ?><?= isset($errors['consent']) ? ' aria-invalid="true" aria-describedby="consent-error"' : '' ?>><span>I agree to be contacted about my consultation. <a href="privacy.php">How we use your details</a></span></label>
                                 <?php if (isset($errors['consent'])): ?><small class="field-error" id="consent-error"><?= h($errors['consent']) ?></small><?php endif; ?>
-                                <button type="submit" class="button button-primary submit">Send Consultation Request <?= icon('arrow', 18) ?></button>
+                                <button type="submit" class="button button-primary submit"><?= icon('chat', 18) ?> Send Enquiry on WhatsApp <?= icon('arrow', 18) ?></button>
                             </fieldset>
                         </form>
                     <?php endif; ?>
@@ -85,8 +87,9 @@
                 <?php if ($home): ?>
                     <div class="booking-map-panel">
                         <div class="booking-call-row">
+                            <?php $waDelhi = 'https://wa.me/' . preg_replace('/\D+/', '', $delhi['phone']) . '?text=' . rawurlencode('Hello Jeevan Pluro (Delhi), I would like to book a consultation.'); ?>
                             <a class="button button-primary" href="<?= h(telephone($delhi['phone'])) ?>"><?= icon('phone', 16) ?> Call Delhi Reception</a>
-                            <a class="button button-dark" href="<?= h(telephone($rohtak['phone'])) ?>"><?= icon('phone', 16) ?> Call Rohtak Reception</a>
+                            <a class="button button-whatsapp" href="<?= h($waDelhi) ?>" rel="external noopener noreferrer"><?= icon('whatsapp', 17) ?> WhatsApp Delhi</a>
                         </div>
                         <div class="booking-location-card">
                             <div class="location-card-head">

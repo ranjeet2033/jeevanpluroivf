@@ -478,9 +478,10 @@
 
 /* 6. Dark CTA Strip + Connected 3-Step Journey Timeline */
 .dark-cta-strip {
-    background: var(--forest);
+    background: linear-gradient(115deg, #231a20 0%, #3d2433 100%);
     color: #ffffff;
-    padding-block: 20px;
+    padding-block: 22px;
+    border-block: 1px solid #4a3140;
 }
 .dark-cta-inner {
     display: flex;
@@ -489,12 +490,35 @@
     flex-wrap: wrap;
     gap: 16px;
 }
-.dark-cta-info { display: flex; flex-wrap: wrap; gap: 14px 36px; }
-.dark-cta-info a { display: flex; align-items: center; gap: 11px; }
-.dark-cta-info a:hover strong { text-decoration: underline; }
-.dark-cta-info .icon { color: #f472a8; }
-.dark-cta-info strong { display: block; font-size: .9rem; }
-.dark-cta-info small { display: block; font-size: .78rem; color: #d8c7cf; }
+.dark-cta-info { display: flex; flex-wrap: wrap; gap: 12px 16px; flex: 1 1 auto; }
+.dark-cta-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .14);
+    transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.dark-cta-card:hover {
+    background: rgba(255, 255, 255, .12);
+    border-color: rgba(244, 114, 168, .55);
+    transform: translateY(-1px);
+}
+.cta-phone-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(214, 40, 114, .22);
+    color: #f472a8;
+    flex: 0 0 auto;
+}
+.dark-cta-info strong { display: block; font-size: .88rem; line-height: 1.25; }
+.dark-cta-info small { display: block; font-size: .8rem; color: #e8d5df; margin-top: 2px; }
+.dark-cta-btn { flex-shrink: 0; font-weight: 750; box-shadow: 0 8px 20px rgba(0, 0, 0, .2); }
 
 .home-journey { background: #ffffff; }
 .journey-tabs {
@@ -1014,6 +1038,9 @@
     .spotlight-pills a { justify-content: center; text-align: center; }
     .spotlight-pills a:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .home-visit { text-align: center; justify-content: center; padding: 22px 18px; }
+    .dark-cta-inner { flex-direction: column; align-items: stretch; gap: 12px; }
+    .dark-cta-info { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .dark-cta-btn { width: 100%; }
     .pink-arc-wrap { width: min(280px, 86%); padding: 12px; }
 }
 
@@ -1043,8 +1070,8 @@
     .booking-call-row,
     .guides-five-grid { grid-template-columns: 1fr; gap: 10px; }
     .pink-feature-item { padding: 14px; border-radius: 14px; }
-    .centre-actions { width: 100%; }
-    .centre-actions .button { flex: 1 1 130px; min-height: 42px; }
+    .centre-actions { display: grid; grid-template-columns: 1fr; width: 100%; gap: 8px; }
+    .centre-actions .button { width: 100%; min-height: 44px; font-size: .86rem; }
     .home-mobile-actions {
         position: sticky;
         bottom: 0;
@@ -1053,8 +1080,9 @@
         grid-template-columns: 1fr 1fr;
         gap: 8px;
         padding: 10px 14px;
-        background: rgba(255, 255, 255, .96);
+        background: rgba(255, 255, 255, .97);
         border-top: 1px solid var(--line);
+        box-shadow: 0 -6px 20px rgba(35, 26, 32, .08);
         backdrop-filter: blur(8px);
     }
     .home-mobile-actions a {
@@ -1063,10 +1091,10 @@
         justify-content: center;
         gap: 7px;
         min-height: 44px;
-        border-radius: 999px;
+        border-radius: 12px;
         font-size: .84rem;
         font-weight: 700;
     }
     .home-mobile-actions a:first-child { background: var(--forest); color: #ffffff; }
-    .home-mobile-actions a:last-child { background: var(--orange); color: #ffffff; }
+    .home-mobile-actions a:last-child { background: #15803d; color: #ffffff; }
 }

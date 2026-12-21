@@ -36,6 +36,7 @@ function icon(string $name, int $size = 20): string
         'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
         'chevron' => '<path d="m6 9 6 6 6-6"/>',
         'instagram' => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
+        'whatsapp' => '<path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1-3.5A8.5 8.5 0 1 1 20 11.5Z"/><path d="M9.5 9c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.2-.2.3 0 .5.4.7 1.1 1.4 1.8 1.8.2.1.3 0 .5-.1l.5-.4c.2-.1.4-.1.6 0l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.7.4-3.4-.3-1.7-.7-3.3-2.3-4-4-.7-1.7-.6-2.8-.3-3.4Z"/>',
     ];
 
     return '<svg class="icon" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($paths[$name] ?? '') . '</svg>';

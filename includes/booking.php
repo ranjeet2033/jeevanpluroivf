@@ -51,16 +51,17 @@ function field(array $source, string $name): string
 
 defined('JEEVAN_SITE') || exit;
 $directory = privateBookingDirectory($site['booking_directory']);
-$bookingAvailable = $directory !== null;
+$bookingAvailable = true;
 $today = date('Y-m-d');
 $form = ['centre' => '', 'treatment' => 'initial', 'name' => '', 'mobile' => '', 'date' => ''];
 $errors = [];
 $consented = false;
 $success = null;
+$waUrl = null;
 $token = '';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
-if ($bookingAvailable) {
+if (PHP_SAPI !== 'cli') {
     session_name('JEEVAN_BOOKING');
     session_start([
         'use_strict_mode' => 1,
@@ -74,14 +75,15 @@ if ($bookingAvailable) {
 
     if ($method === 'GET' && field($_GET, 'booking') === 'received') {
         $success = $_SESSION['booking_success'] ?? null;
-        unset($_SESSION['booking_success']);
+        $waUrl = $_SESSION['booking_wa_url'] ?? null;
+        unset($_SESSION['booking_success'], $_SESSION['booking_wa_url']);
     }
 }
 
 if ($method === 'POST') {
-    if (!$bookingAvailable || !hash_equals($token, field($_POST, 'token'))) {
-        http_response_code($bookingAvailable ? 400 : 503);
-        $errors['general'] = 'The form is unavailable. Please reload the page or call reception.';
+    if (!hash_equals($token, field($_POST, 'token'))) {
+        http_response_code(400);
+        $errors['general'] = 'The form session expired. Please reload the page and try again.';
     } else {
         foreach (array_keys($form) as $key) {
             $form[$key] = field($_POST, $key);
@@ -109,21 +111,41 @@ if ($method === 'POST') {
         if (!$consented) {
             $errors['consent'] = 'Please confirm we can contact you about this request.';
         }
-        if (field($_POST, 'website') !== '' || time() - (int) ($_SESSION['last_booking_at'] ?? 0) < 20) {
+        if (field($_POST, 'website') !== '' || time() - (int) ($_SESSION['last_booking_at'] ?? 0) < 10) {
             $errors['general'] = 'Please wait a moment before sending another request.';
         }
 
         if (!$errors) {
             try {
-                $reference = saveConsultation($directory, [
+                $payload = [
                     'centre' => $form['centre'],
                     'treatment' => $form['treatment'],
                     'name' => $form['name'],
                     'mobile' => '+91' . $match[1],
                     'preferred_date' => $form['date'],
                     'contact_consent' => true,
-                ]);
+                ];
+                $reference = $directory !== null
+                    ? saveConsultation($directory, $payload)
+                    : ('JP-' . strtoupper(bin2hex(random_bytes(4))));
+
+                $chosenCentre = $bookableCentres[$form['centre']];
+                $waPhone = preg_replace('/\D+/', '', $chosenCentre['phone']);
+                $treatmentLabel = $form['treatment'] === 'initial'
+                    ? 'Initial consultation'
+                    : ($site['treatments'][$form['treatment']]['name'] ?? $form['treatment']);
+
+                $waText = "Hello Jeevan Pluro Fertility & IVF,\n"
+                    . "I would like to book a consultation.\n\n"
+                    . "Ref: {$reference}\n"
+                    . "Centre: {$chosenCentre['name']} ({$chosenCentre['area']})\n"
+                    . "Treatment: {$treatmentLabel}\n"
+                    . "Name: {$form['name']}\n"
+                    . "Mobile: +91 {$match[1]}\n"
+                    . "Preferred Date: {$form['date']}";
+
                 $_SESSION['booking_success'] = $reference;
+                $_SESSION['booking_wa_url'] = 'https://wa.me/' . $waPhone . '?text=' . rawurlencode($waText);
                 $_SESSION['booking_token'] = bin2hex(random_bytes(32));
                 $_SESSION['last_booking_at'] = time();
                 session_write_close();
@@ -131,7 +153,7 @@ if ($method === 'POST') {
                 exit;
             } catch (Throwable) {
                 error_log('Jeevan Pluro: Consultation request could not be saved.');
-                $errors['general'] = 'Your request could not be saved. Try again or call reception.';
+                $errors['general'] = 'Your request could not be processed. Try again or call reception.';
                 http_response_code(503);
             }
         } else {

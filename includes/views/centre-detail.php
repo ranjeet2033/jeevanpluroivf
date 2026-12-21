@@ -7,8 +7,11 @@
                 <span class="guide-step-num" aria-hidden="true">01</span>
                 <div class="guide-block-body">
                     <h2>Address and directions</h2>
-                    <p><?= $centre['open'] ? '' : 'Provisional address: ' ?><?= h($centre['address']) ?></p>
-                    <?php if ($centre['open'] && $centre['map'] !== ''): ?>
+                    <?php if (!empty($centre['doctor'])): ?>
+                        <p><strong>Consulting Specialist:</strong> <?= h($centre['doctor']) ?></p>
+                    <?php endif; ?>
+                    <p><?= h($centre['address']) ?></p>
+                    <?php if ($centre['map'] !== ''): ?>
                         <div class="inline-links">
                             <a class="button button-outline" href="<?= h($centre['map']) ?>" rel="external">Open Google Maps <?= icon('out', 16) ?></a>
                         </div>

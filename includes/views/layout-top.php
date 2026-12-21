@@ -102,7 +102,8 @@
                     </div>
                 <?php endforeach; ?>
             </nav>
-            <a class="button button-primary nav-book" href="booking.php"<?= $pageKey === 'booking' ? ' aria-current="page"' : '' ?>><?= icon('calendar', 17) ?> Book a Visit</a>
+            <?php $waQuickUrl = 'https://wa.me/' . preg_replace('/\D+/', '', $delhi['phone']) . '?text=' . rawurlencode('Hello Jeevan Pluro Fertility & IVF, I would like to book a consultation.'); ?>
+            <a class="button button-primary nav-book nav-whatsapp" href="<?= h($waQuickUrl) ?>" rel="external noopener noreferrer" aria-label="Book consultation on WhatsApp"><?= icon('whatsapp', 17) ?> WhatsApp</a>
         </div>
     </div>
 </header>

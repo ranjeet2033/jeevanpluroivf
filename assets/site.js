@@ -221,3 +221,35 @@ document.addEventListener('click', event => {
 if (new URLSearchParams(window.location.search).get('booking') === 'received' && document.querySelector('.form-message.success')) {
     trackConversion('booking_request_confirmed', { status: 'received' });
 }
+
+// Launch WhatsApp enquiry when booking form is submitted with valid details
+document.querySelectorAll('form.hero-booking-form, form#consultation-form').forEach(form => {
+    form.addEventListener('submit', () => {
+        if (!form.checkValidity()) return;
+        const centreSelect = form.querySelector('[name="centre"]');
+        const opt = centreSelect?.selectedOptions?.[0];
+        const waPhone = opt?.dataset?.wa || '';
+        const rawMobile = (form.querySelector('[name="mobile"]')?.value || '').replace(/[\s().-]+/g, '');
+        const mobileMatch = rawMobile.match(/^(?:\+?91|0)?([6-9][0-9]{9})$/);
+        const name = (form.querySelector('[name="name"]')?.value || '').trim();
+        if (!waPhone || !mobileMatch || name.length < 2) return;
+
+        const treatmentSelect = form.querySelector('[name="treatment"]');
+        const treatmentLabel = treatmentSelect?.tagName === 'SELECT'
+            ? (treatmentSelect.selectedOptions?.[0]?.textContent?.trim() || 'Initial consultation')
+            : 'Initial consultation';
+        const dateVal = form.querySelector('[name="date"]')?.value || '';
+        const msg = [
+            'Hello Jeevan Pluro Fertility & IVF,',
+            'I would like to book a consultation.',
+            '',
+            `Centre: ${opt.textContent.trim()}`,
+            `Treatment: ${treatmentLabel}`,
+            `Name: ${name}`,
+            `Mobile: +91 ${mobileMatch[1]}`,
+            dateVal ? `Preferred Date: ${dateVal}` : '',
+        ].filter(Boolean).join('\n');
+
+        window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+});

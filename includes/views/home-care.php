@@ -2,10 +2,18 @@
 <div class="dark-cta-strip">
     <div class="wrap dark-cta-inner">
         <div class="dark-cta-info">
-            <a href="<?= h(telephone($delhi['phone'])) ?>"><?= icon('phone', 18) ?> <span><strong>Delhi (Paschim Vihar)</strong><small><?= h($delhi['phone']) ?></small></span></a>
-            <a href="<?= h(telephone($rohtak['phone'])) ?>"><?= icon('phone', 18) ?> <span><strong>Rohtak (Tilak Nagar)</strong><small><?= h($rohtak['phone']) ?></small></span></a>
+            <?php foreach ($bookableCentres as $centre): ?>
+                <a class="dark-cta-card" href="<?= h(telephone($centre['phone'])) ?>">
+                    <span class="cta-phone-badge"><?= icon('phone', 17) ?></span>
+                    <span>
+                        <strong><?= h($centre['name']) ?> (<?= h($centre['area']) ?>)</strong>
+                        <small><?= h($centre['phone']) ?></small>
+                    </span>
+                </a>
+            <?php endforeach; ?>
         </div>
-        <a class="button button-light" href="#booking">Book a Consultation <?= icon('arrow', 17) ?></a>
+        <?php $waCareUrl = 'https://wa.me/' . preg_replace('/\D+/', '', $delhi['phone']) . '?text=' . rawurlencode('Hello Jeevan Pluro Fertility & IVF, I would like to book a consultation.'); ?>
+        <a class="button button-whatsapp dark-cta-btn" href="<?= h($waCareUrl) ?>" rel="external noopener noreferrer"><?= icon('whatsapp', 18) ?> Book on WhatsApp <?= icon('arrow', 17) ?></a>
     </div>
 </div>
 
@@ -59,7 +67,7 @@
             </div>
         </div>
         <div class="section-center-cta">
-            <a class="button button-primary" href="#booking">Book Your First Visit <?= icon('arrow', 17) ?></a>
+            <a class="button button-whatsapp" href="<?= h($waCareUrl) ?>" rel="external noopener noreferrer"><?= icon('whatsapp', 18) ?> Book Your First Visit on WhatsApp <?= icon('arrow', 17) ?></a>
         </div>
     </div>
 </section>

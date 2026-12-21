@@ -37,8 +37,9 @@
                         <p class="centre-address"><?= h($centre['address']) ?></p>
                         <a class="centre-phone" href="<?= h(telephone($centre['phone'])) ?>"><?= icon('phone', 16) ?> <?= h($centre['phone']) ?></a>
                         <div class="centre-actions">
+                            <?php $waCentreUrl = 'https://wa.me/' . preg_replace('/\D+/', '', $centre['phone']) . '?text=' . rawurlencode('Hello Jeevan Pluro (' . $centre['name'] . '), I would like to book a consultation.'); ?>
                             <a class="button button-outline" href="<?= h($centre['map']) ?>" rel="external" aria-label="Get directions to <?= h($centre['name']) ?>">Directions <?= icon('out', 15) ?></a>
-                            <a class="button button-primary" href="booking.php?centre=<?= h($key) ?>#booking" aria-label="Book a visit in <?= h($centre['name']) ?>">Book a Visit <?= icon('arrow', 16) ?></a>
+                            <a class="button button-whatsapp" href="<?= h($waCentreUrl) ?>" rel="external noopener noreferrer" aria-label="Book on WhatsApp for <?= h($centre['name']) ?>"><?= icon('whatsapp', 16) ?> Book on WhatsApp</a>
                         </div>
                     </article>
                 <?php endforeach; ?>
@@ -70,8 +71,8 @@
                             </div>
                             <a class="text-link centre-details" href="<?= h($key) ?>-centre.php" aria-label="View the <?= h($centre['name']) ?> centre">Centre Details <?= icon('arrow', 16) ?></a>
                         <?php else: ?>
-                            <p class="centre-address">Provisional address. <?= h($centre['address']) ?></p>
-                            <p class="centre-pending">Branch details pending confirmation</p>
+                            <p class="centre-address"><?= h($centre['address']) ?></p>
+                            <p class="centre-pending">Appointment desk via Delhi reception</p>
                             <a class="text-link" href="<?= h(telephone($delhi['phone'])) ?>">Ask Reception <?= icon('arrow', 16) ?></a>
                         <?php endif; ?>
                     </article>
